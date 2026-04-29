@@ -1,22 +1,71 @@
-# Public-Set-Token
+# Set-Token
 
 ## Summary
 
-Source file: `Public\Set-Token.ps1`
+Stores or updates a token used for HTTPS-based GitEasy authentication.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Public |
-| Source file | `Public\Set-Token.ps1` |
-| File name | `Set-Token.ps1` |
+`Set-Token` configures token-based Git access for providers such as GitHub and GitLab.
 
-## Functions
+It should store the token securely and avoid printing secret values back to the console.
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Set-Token | 1 | 35 | RemoteUrl, RemoteName |
+## When to Use
+
+- Configuring GitHub HTTPS authentication.
+- Configuring GitLab HTTPS authentication.
+- Rotating an expired or revoked token.
+- Repairing token-based `Test-Login` failures.
+
+## Syntax
+
+```powershell
+Set-Token [-RemoteUrl <String>] [-RemoteName <String>]
+```
+
+## Parameters
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `RemoteUrl` | `String` | No | See command source for validation and behavior. |
+| `RemoteName` | `String` | No | See command source for validation and behavior. |
+
+## Examples
+
+### Example 1
+
+```powershell
+Set-Token -Provider 'GitHub'
+```
+
+### Example 2
+
+```powershell
+Set-Token -Provider 'GitLab'
+```
+
+### Example 3
+
+```powershell
+Set-Token; Test-Login
+```
+
+## Safety Notes
+
+- Never commit tokens to the repository.
+- Never paste tokens into scripts that will be saved.
+- After changing a token, run `Test-Login`.
+
+## Related Commands
+
+- [[Set-Vault|Public-Set-Vault]]
+- [[Get-VaultStatus|Public-Get-VaultStatus]]
+- [[Test-Login|Public-Test-Login]]
+- [[Reset-Login|Public-Reset-Login]]
+
+## Source File
+
+`Public\Set-Token.ps1`
 
 ## Source
 
@@ -62,6 +111,7 @@ function Set-Token {
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Troubleshooting]]
+- [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]

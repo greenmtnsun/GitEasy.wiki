@@ -1,22 +1,66 @@
-# Public-Restore-File
+# Restore-File
 
 ## Summary
 
-Source file: `Public\Restore-File.ps1`
+Restores a specific file from Git without undoing unrelated work.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Public |
-| Source file | `Public\Restore-File.ps1` |
-| File name | `Restore-File.ps1` |
+`Restore-File` is the targeted GitEasy restore command.
 
-## Functions
+Use it when one file should be reverted while other local changes should remain untouched.
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Restore-File | 1 | 5 |  |
+## When to Use
+
+- A single file was changed by mistake.
+- A generated file should be reset to the repository version.
+- You want a targeted rollback instead of a broad undo.
+
+## Syntax
+
+```powershell
+Restore-File
+```
+
+## Parameters
+
+This command declares no parameters.
+
+## Examples
+
+### Example 1
+
+```powershell
+Restore-File -Path 'README.md'
+```
+
+### Example 2
+
+```powershell
+Restore-File -Path 'Public\Save-Work.ps1'
+```
+
+### Example 3
+
+```powershell
+Find-CodeChange; Restore-File -Path 'docs\wiki\Home.md'; Find-CodeChange
+```
+
+## Safety Notes
+
+- Restoring a file can discard local edits to that file.
+- Run `Find-CodeChange` before and after restoring.
+- Use `Save-Work` first if the file contains changes you might need later.
+
+## Related Commands
+
+- [[Find-CodeChange|Public-Find-CodeChange]]
+- [[Undo-Changes|Public-Undo-Changes]]
+- [[Save-Work|Public-Save-Work]]
+
+## Source File
+
+`Public\Restore-File.ps1`
 
 ## Source
 
@@ -32,6 +76,7 @@ function Restore-File {
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Troubleshooting]]
+- [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]

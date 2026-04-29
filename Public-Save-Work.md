@@ -1,23 +1,74 @@
-# Public-Save-Work
+# Save-Work
 
 ## Summary
 
-Source file: `Public\Save-Work.ps1`
+Stages, commits, and usually pushes current repository changes with GitEasy safety checks.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Public |
-| Source file | `Public\Save-Work.ps1` |
-| File name | `Save-Work.ps1` |
+`Save-Work` is the main GitEasy command for preserving work.
 
-## Functions
+It is the friendly workflow for `git add`, `git commit`, and normally `git push`, with GitEasy checks around unsafe states.
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Save-Work | 1 | 112 | Message, NoPush |
-| Invoke-GEGitCommand | 12 | 44 | ArgumentList |
+It supports `-NoPush` for a local-only checkpoint and writes commit message files without UTF-8 BOM pollution.
+
+## When to Use
+
+- You changed files and want to save them.
+- You want GitEasy to stage, commit, and push in one command.
+- You want safety checks before a commit.
+- You want a local checkpoint with `-NoPush`.
+
+## Syntax
+
+```powershell
+Save-Work [-Message <String>] [-NoPush]
+```
+
+## Parameters
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `Message` | `String` | No | See command source for validation and behavior. |
+| `NoPush` | `SwitchParameter` | No | See command source for validation and behavior. |
+
+## Examples
+
+### Example 1
+
+```powershell
+Save-Work -Message 'Update README and examples'
+```
+
+### Example 2
+
+```powershell
+Save-Work -Message 'Checkpoint DBCC validation work'
+```
+
+### Example 3
+
+```powershell
+Save-Work -Message 'Local checkpoint before rebase' -NoPush
+```
+
+## Safety Notes
+
+- The command should block real unresolved merge conflicts.
+- LF/CRLF warnings are not conflicts and should not block saving.
+- Native Git success should be determined by exit code, not stderr text alone.
+- Known enhancement: if the repo is clean but ahead of upstream, `Save-Work` should push pending commits instead of only saying there are no changes to save.
+
+## Related Commands
+
+- [[Find-CodeChange|Public-Find-CodeChange]]
+- [[Show-History|Public-Show-History]]
+- [[Show-Remote|Public-Show-Remote]]
+- [[Test-Login|Public-Test-Login]]
+
+## Source File
+
+`Public\Save-Work.ps1`
 
 ## Source
 
@@ -140,6 +191,7 @@ function Save-Work {
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Troubleshooting]]
+- [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]

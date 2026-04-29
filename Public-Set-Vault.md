@@ -1,22 +1,69 @@
-# Public-Set-Vault
+# Set-Vault
 
 ## Summary
 
-Source file: `Public\Set-Vault.ps1`
+Configures GitEasy vault or secret storage settings.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Public |
-| Source file | `Public\Set-Vault.ps1` |
-| File name | `Set-Vault.ps1` |
+`Set-Vault` tells GitEasy where or how secret workflow configuration should be stored.
 
-## Functions
+Use it instead of hardcoding tokens, passwords, or provider secrets in scripts.
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Set-Vault | 1 | 20 | Helper |
+## When to Use
+
+- Initial GitEasy setup.
+- Moving GitEasy to a new machine.
+- Changing where tokens or settings are stored.
+- Preparing for `Set-Token` or other authentication setup.
+
+## Syntax
+
+```powershell
+Set-Vault [-Helper <String>]
+```
+
+## Parameters
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `Helper` | `String` | No | See command source for validation and behavior. |
+
+## Examples
+
+### Example 1
+
+```powershell
+Set-Vault -Name 'GitEasy'
+```
+
+### Example 2
+
+```powershell
+Set-Vault -Path 'C:\Sysadmin\Scripts\GitEasyVault'
+```
+
+### Example 3
+
+```powershell
+Set-Vault; Get-VaultStatus
+```
+
+## Safety Notes
+
+- Never commit vault files that contain secrets.
+- Prefer secure storage over plain text files.
+- Use `Get-VaultStatus` to verify configuration without exposing secrets.
+
+## Related Commands
+
+- [[Get-VaultStatus|Public-Get-VaultStatus]]
+- [[Set-Token|Public-Set-Token]]
+- [[Test-Login|Public-Test-Login]]
+
+## Source File
+
+`Public\Set-Vault.ps1`
 
 ## Source
 
@@ -47,6 +94,7 @@ function Set-Vault {
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Troubleshooting]]
+- [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]

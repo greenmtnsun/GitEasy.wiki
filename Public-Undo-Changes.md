@@ -1,22 +1,66 @@
-# Public-Undo-Changes
+# Undo-Changes
 
 ## Summary
 
-Source file: `Public\Undo-Changes.ps1`
+Safely backs out local changes through the GitEasy undo workflow.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Public |
-| Source file | `Public\Undo-Changes.ps1` |
-| File name | `Undo-Changes.ps1` |
+`Undo-Changes` is the GitEasy command for abandoning or backing out local work.
 
-## Functions
+Because undo operations can discard edits, the command should fail fast on ambiguity and clearly report what it is changing.
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Undo-Changes | 1 | 5 |  |
+## When to Use
+
+- You want to abandon local edits.
+- You want to return to a clean working tree.
+- You want a GitEasy-safe undo workflow instead of raw destructive Git commands.
+
+## Syntax
+
+```powershell
+Undo-Changes
+```
+
+## Parameters
+
+This command declares no parameters.
+
+## Examples
+
+### Example 1
+
+```powershell
+Find-CodeChange
+```
+
+### Example 2
+
+```powershell
+Undo-Changes
+```
+
+### Example 3
+
+```powershell
+Find-CodeChange; Undo-Changes; Find-CodeChange
+```
+
+## Safety Notes
+
+- Always run `Find-CodeChange` before undoing work.
+- Do not use this command if there are changes you have not reviewed.
+- Use `Save-Work -NoPush` first if you want a local checkpoint before undoing.
+
+## Related Commands
+
+- [[Find-CodeChange|Public-Find-CodeChange]]
+- [[Restore-File|Public-Restore-File]]
+- [[Save-Work|Public-Save-Work]]
+
+## Source File
+
+`Public\Undo-Changes.ps1`
 
 ## Source
 
@@ -32,6 +76,7 @@ function Undo-Changes {
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Troubleshooting]]
+- [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]

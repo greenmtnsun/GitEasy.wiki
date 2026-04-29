@@ -1,22 +1,69 @@
-# Public-Reset-Login
+# Reset-Login
 
 ## Summary
 
-Source file: `Public\Reset-Login.ps1`
+Resets GitEasy login or authentication state so it can be configured again cleanly.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Public |
-| Source file | `Public\Reset-Login.ps1` |
-| File name | `Reset-Login.ps1` |
+`Reset-Login` is used when GitEasy authentication is stale, wrong, or pointing at the wrong provider.
 
-## Functions
+It should clear or reset the GitEasy login state without damaging repository history.
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Reset-Login | 1 | 38 | RemoteName |
+## When to Use
+
+- After token rotation.
+- When Git keeps using an old credential.
+- When switching between GitHub and GitLab authentication modes.
+- When `Test-Login` fails because cached credentials are wrong.
+
+## Syntax
+
+```powershell
+Reset-Login [-RemoteName <String>]
+```
+
+## Parameters
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `RemoteName` | `String` | No | See command source for validation and behavior. |
+
+## Examples
+
+### Example 1
+
+```powershell
+Reset-Login
+```
+
+### Example 2
+
+```powershell
+Reset-Login; Test-Login
+```
+
+### Example 3
+
+```powershell
+Reset-Login; Set-Token; Test-Login
+```
+
+## Safety Notes
+
+- Resetting login state may require re-entering tokens, PINs, or SSH credentials.
+- Do not run this in the middle of an unresolved save or merge operation.
+- After reset, always run `Test-Login` before `Save-Work`.
+
+## Related Commands
+
+- [[Set-Token|Public-Set-Token]]
+- [[Set-Ssh|Public-Set-Ssh]]
+- [[Test-Login|Public-Test-Login]]
+
+## Source File
+
+`Public\Reset-Login.ps1`
 
 ## Source
 
@@ -65,6 +112,7 @@ function Reset-Login {
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Troubleshooting]]
+- [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]

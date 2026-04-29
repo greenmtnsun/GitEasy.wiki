@@ -1,22 +1,76 @@
-# Public-Set-Ssh
+# Set-Ssh
 
 ## Summary
 
-Source file: `Public\Set-Ssh.ps1`
+Configures SSH-based Git access for GitEasy workflows.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Public |
-| Source file | `Public\Set-Ssh.ps1` |
-| File name | `Set-Ssh.ps1` |
+`Set-Ssh` prepares GitEasy for repositories that authenticate through SSH.
 
-## Functions
+Use it when SSH is preferred over HTTPS tokens or when a corporate environment requires SSH keys or smart-card-backed SSH workflows.
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Set-Ssh | 1 | 45 | RemoteName, RemoteUrl |
+## When to Use
+
+- Initial SSH setup.
+- Switching a repository from HTTPS to SSH.
+- Troubleshooting SSH authentication.
+- Preparing GitEasy for GitHub or GitLab SSH workflows.
+
+## Syntax
+
+```powershell
+Set-Ssh [-RemoteName <String>] [-RemoteUrl <String>]
+```
+
+## Parameters
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `RemoteName` | `String` | No | See command source for validation and behavior. |
+| `RemoteUrl` | `String` | No | See command source for validation and behavior. |
+
+## Examples
+
+### Example 1
+
+```powershell
+Set-Ssh
+```
+
+### Example 2
+
+```powershell
+Set-Ssh -Provider 'GitHub'
+```
+
+### Example 3
+
+```powershell
+Set-Ssh -Provider 'GitLab'
+```
+
+### Example 4
+
+```powershell
+Set-Ssh; Test-Login
+```
+
+## Safety Notes
+
+- Do not commit private keys or SSH configuration secrets.
+- After SSH setup, run `Test-Login`.
+- If SSH prompts unexpectedly, stop and verify the remote URL with `Show-Remote`.
+
+## Related Commands
+
+- [[Test-Login|Public-Test-Login]]
+- [[Show-Remote|Public-Show-Remote]]
+- [[Reset-Login|Public-Reset-Login]]
+
+## Source File
+
+`Public\Set-Ssh.ps1`
 
 ## Source
 
@@ -72,6 +126,7 @@ function Set-Ssh {
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Troubleshooting]]
+- [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
