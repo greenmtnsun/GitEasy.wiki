@@ -343,4 +343,4 @@ function Save-Work {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: 9827792af9a4564a7ce37f639eb4b622187cfb809f5cfcb7e2e99e5fe254cf3d -->
-<!-- ge-module-version: 0.9.0 -->
+<!-- ge-module-version: 0.10.0 -->

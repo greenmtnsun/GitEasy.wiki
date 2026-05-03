@@ -13,14 +13,17 @@ Invoke-GEGit is the engine's single point of contact with Git. It captures stdou
 Called by:
 
 Public commands:
+- `Clear-Junk` in `Public\Clear-Junk.ps1`
 - `Get-VaultStatus` in `Public\Get-VaultStatus.ps1`
 - `New-WorkBranch` in `Public\New-WorkBranch.ps1`
+- `Restore-File` in `Public\Restore-File.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
 - `Set-Ssh` in `Public\Set-Ssh.ps1`
 - `Set-Token` in `Public\Set-Token.ps1`
 - `Set-Vault` in `Public\Set-Vault.ps1`
 - `Switch-Work` in `Public\Switch-Work.ps1`
 - `Test-Login` in `Public\Test-Login.ps1`
+- `Undo-Changes` in `Public\Undo-Changes.ps1`
 
 Private helpers:
 - `Get-GEBranchName` in `Private\Get-GEBranchName.ps1`
@@ -61,14 +64,17 @@ Invoke-GEGit -ArgumentList @('diff', '--cached', '--stat') -WorkingDirectory $ro
 
 ## Related Public Commands
 
+- [[Clear-Junk|Public-Clear-Junk]]
 - [[Get-VaultStatus|Public-Get-VaultStatus]]
 - [[New-WorkBranch|Public-New-WorkBranch]]
+- [[Restore-File|Public-Restore-File]]
 - [[Save-Work|Public-Save-Work]]
 - [[Set-Ssh|Public-Set-Ssh]]
 - [[Set-Token|Public-Set-Token]]
 - [[Set-Vault|Public-Set-Vault]]
 - [[Switch-Work|Public-Switch-Work]]
 - [[Test-Login|Public-Test-Login]]
+- [[Undo-Changes|Public-Undo-Changes]]
 
 ## Source File
 

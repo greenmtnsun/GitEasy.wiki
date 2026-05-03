@@ -5,8 +5,8 @@ These pages document internal GitEasy helpers. They are not part of the public c
 | Helper | Source file | Direct callers |
 | --- | --- | --- |
 | [[Add-GELogStep|Private-Add-GELogStep]] | `Private\Add-GELogStep.ps1` | 2 |
-| [[Assert-GESafeSave|Private-Assert-GESafeSave]] | `Private\Assert-GESafeSave.ps1` | 3 |
-| [[Complete-GELogSession|Private-Complete-GELogSession]] | `Private\Complete-GELogSession.ps1` | 19 |
+| [[Assert-GESafeSave|Private-Assert-GESafeSave]] | `Private\Assert-GESafeSave.ps1` | 6 |
+| [[Complete-GELogSession|Private-Complete-GELogSession]] | `Private\Complete-GELogSession.ps1` | 30 |
 | [[Convert-GERemoteToSsh|Private-Convert-GERemoteToSsh]] | `Private\Convert-GERemoteToSsh.ps1` | 1 |
 | [[Get-GEBranchName|Private-Get-GEBranchName]] | `Private\Get-GEBranchName.ps1` | 2 |
 | [[Get-GECodeChange|Private-Get-GECodeChange]] | `Private\Get-GECodeChange.ps1` | 1 |
@@ -17,9 +17,9 @@ These pages document internal GitEasy helpers. They are not part of the public c
 | [[Get-GERemoteSummary|Private-Get-GERemoteSummary]] | `Private\Get-GERemoteSummary.ps1` | 1 |
 | [[Get-GERemoteUrl|Private-Get-GERemoteUrl]] | `Private\Get-GERemoteUrl.ps1` | 5 |
 | [[Get-GERepoRoot|Private-Get-GERepoRoot]] | `Private\Get-GERepoRoot.ps1` | 17 |
-| [[Invoke-GEGit|Private-Invoke-GEGit]] | `Private\Invoke-GEGit.ps1` | 43 |
+| [[Invoke-GEGit|Private-Invoke-GEGit]] | `Private\Invoke-GEGit.ps1` | 55 |
 | [[Remove-GEOldLog|Private-Remove-GEOldLog]] | `Private\Remove-GEOldLog.ps1` | 1 |
-| [[Start-GELogSession|Private-Start-GELogSession]] | `Private\Start-GELogSession.ps1` | 6 |
+| [[Start-GELogSession|Private-Start-GELogSession]] | `Private\Start-GELogSession.ps1` | 9 |
 | [[Test-GEGitInstalled|Private-Test-GEGitInstalled]] | `Private\Test-GEGitInstalled.ps1` | 3 |
 | [[Test-GERemoteUrlSafe|Private-Test-GERemoteUrlSafe]] | `Private\Test-GERemoteUrlSafe.ps1` | 2 |
 | [[Test-GERepositoryBusy|Private-Test-GERepositoryBusy]] | `Private\Test-GERepositoryBusy.ps1` | 1 |

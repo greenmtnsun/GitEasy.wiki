@@ -13,12 +13,15 @@ Writes the header (time, command, repository, working area, PowerShell version, 
 Called by:
 
 Public commands:
+- `Clear-Junk` in `Public\Clear-Junk.ps1`
 - `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Reset-Login` in `Public\Reset-Login.ps1`
+- `Restore-File` in `Public\Restore-File.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
 - `Set-Ssh` in `Public\Set-Ssh.ps1`
 - `Set-Token` in `Public\Set-Token.ps1`
 - `Switch-Work` in `Public\Switch-Work.ps1`
+- `Undo-Changes` in `Public\Undo-Changes.ps1`
 
 ## Parameters
 
@@ -35,11 +38,11 @@ Public commands:
 Real call sites in the current source tree:
 
 ```powershell
+Start-GELogSession -Command 'Clear-Junk' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'New-WorkBranch' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'Reset-Login' -Repository ([string]$repoRoot) -LogPath $LogPath
+Start-GELogSession -Command 'Restore-File' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'Save-Work' -Repository ([string]$repoRoot) -Branch $branch -LogPath $LogPath
-Start-GELogSession -Command 'Set-Ssh' -Repository ([string]$repoRoot) -LogPath $LogPath
-Start-GELogSession -Command 'Set-Token' -Repository ([string]$repoRoot) -LogPath $LogPath
 ```
 
 ## Safety Notes
@@ -49,12 +52,15 @@ Start-GELogSession -Command 'Set-Token' -Repository ([string]$repoRoot) -LogPath
 
 ## Related Public Commands
 
+- [[Clear-Junk|Public-Clear-Junk]]
 - [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Reset-Login|Public-Reset-Login]]
+- [[Restore-File|Public-Restore-File]]
 - [[Save-Work|Public-Save-Work]]
 - [[Set-Ssh|Public-Set-Ssh]]
 - [[Set-Token|Public-Set-Token]]
 - [[Switch-Work|Public-Switch-Work]]
+- [[Undo-Changes|Public-Undo-Changes]]
 
 ## Source File
 

@@ -13,9 +13,12 @@ Assert-GESafeSave guards Save-Work against three failure modes: not being in a s
 Called by:
 
 Public commands:
+- `Clear-Junk` in `Public\Clear-Junk.ps1`
 - `New-WorkBranch` in `Public\New-WorkBranch.ps1`
+- `Restore-File` in `Public\Restore-File.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
 - `Switch-Work` in `Public\Switch-Work.ps1`
+- `Undo-Changes` in `Public\Undo-Changes.ps1`
 
 ## Parameters
 
@@ -32,6 +35,8 @@ Real call sites in the current source tree:
 Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
 Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
 Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
+Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
+Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
 ```
 
 ## Safety Notes
@@ -41,9 +46,12 @@ Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
 
 ## Related Public Commands
 
+- [[Clear-Junk|Public-Clear-Junk]]
 - [[New-WorkBranch|Public-New-WorkBranch]]
+- [[Restore-File|Public-Restore-File]]
 - [[Save-Work|Public-Save-Work]]
 - [[Switch-Work|Public-Switch-Work]]
+- [[Undo-Changes|Public-Undo-Changes]]
 
 ## Source File
 

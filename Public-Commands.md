@@ -4,7 +4,7 @@ These pages document the supported GitEasy command surface. Prefer GitEasy comma
 
 | Command | Source file | Synopsis |
 | --- | --- | --- |
-| [[Clear-Junk|Public-Clear-Junk]] | `Public\Clear-Junk.ps1` | Remove obvious temporary or generated files before saving work. |
+| [[Clear-Junk|Public-Clear-Junk]] | `Public\Clear-Junk.ps1` | Find or remove obvious temporary files in the active project folder. |
 | [[Find-CodeChange|Public-Find-CodeChange]] | `Public\Find-CodeChange.ps1` | Show a friendly summary of what has changed in your project folder. |
 | [[Get-VaultStatus|Public-Get-VaultStatus]] | `Public\Get-VaultStatus.ps1` | Report which credential storage GitEasy will use for saved logins. |
 | [[New-WorkBranch|Public-New-WorkBranch]] | `Public\New-WorkBranch.ps1` | Start a new working area for an isolated task, fix, or doc change. |
@@ -19,7 +19,7 @@ These pages document the supported GitEasy command surface. Prefer GitEasy comma
 | [[Show-Remote|Public-Show-Remote]] | `Public\Show-Remote.ps1` | Show where the active project folder is published. |
 | [[Switch-Work|Public-Switch-Work]] | `Public\Switch-Work.ps1` | Switch to another existing working area. |
 | [[Test-Login|Public-Test-Login]] | `Public\Test-Login.ps1` | Verify that GitEasy can talk to the published location. |
-| [[Undo-Changes|Public-Undo-Changes]] | `Public\Undo-Changes.ps1` | Throw away local changes and return the working area to a clean state. |
+| [[Undo-Changes|Public-Undo-Changes]] | `Public\Undo-Changes.ps1` | Throw away unsaved changes and return the working area to its last saved state. |
 
 ## Related Pages
 
@@ -28,4 +28,4 @@ These pages document the supported GitEasy command surface. Prefer GitEasy comma
 - [[Architecture]]
 - [[Troubleshooting]]
 
-<!-- ge-module-version: 0.9.0 -->
+<!-- ge-module-version: 0.10.0 -->
