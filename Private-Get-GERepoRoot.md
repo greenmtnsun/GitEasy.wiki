@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Get-GERepoRoot` is an internal GitEasy helper.
+Return the absolute path to the root of the active Git repository.
 
 ## Description
 
-Returns RepoRoot from the active repository.
+Wraps git rev-parse --show-toplevel. Throws when the path is not inside a repository.
 
 ## Internal Usage
 
@@ -64,12 +64,34 @@ Get-GERepoRoot -Path $Path
 
 ## Source File
 
-`Private\Get-GERepoRoot.ps1` (lines 1-9)
+`Private\Get-GERepoRoot.ps1` (lines 1-31)
 
 ## Source
 
 ```powershell
 function Get-GERepoRoot {
+    <#
+    .SYNOPSIS
+    Return the absolute path to the root of the active Git repository.
+
+    .DESCRIPTION
+    Wraps git rev-parse --show-toplevel. Throws when the path is not inside a repository.
+
+    .PARAMETER Path
+    The folder to query. Defaults to the current location.
+
+    .EXAMPLE
+    $root = Get-GERepoRoot
+
+    .NOTES
+    Internal. Read-only. Many other GitEasy helpers depend on this.
+
+    .LINK
+    Find-CodeChange
+
+    .LINK
+    Save-Work
+    #>
     [CmdletBinding()]
     param([string]$Path = (Get-Location).Path)
     Test-GEGitInstalled | Out-Null

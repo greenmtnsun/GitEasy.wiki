@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Get-GEHistory` is an internal GitEasy helper.
+Return recent saved points (commits) for the active repository.
 
 ## Description
 
-Returns History from the active repository.
+Wraps git log with a tab-separated pretty format and returns one PSCustomObject per saved point with Hash, Date, Author, and Message fields. Show-History wraps this for the user.
 
 ## Internal Usage
 
@@ -41,12 +41,34 @@ Get-GEHistory -Count $Count
 
 ## Source File
 
-`Private\Get-GEHistory.ps1` (lines 1-34)
+`Private\Get-GEHistory.ps1` (lines 1-56)
 
 ## Source
 
 ```powershell
 function Get-GEHistory {
+    <#
+    .SYNOPSIS
+    Return recent saved points (commits) for the active repository.
+
+    .DESCRIPTION
+    Wraps git log with a tab-separated pretty format and returns one PSCustomObject per saved point with Hash, Date, Author, and Message fields. Show-History wraps this for the user.
+
+    .PARAMETER Count
+    Maximum number of saved points to return. Range 1-200. Defaults to 20.
+
+    .PARAMETER Path
+    The folder to query. Defaults to the current location.
+
+    .EXAMPLE
+    Get-GEHistory -Count 5
+
+    .NOTES
+    Internal. Read-only.
+
+    .LINK
+    Show-History
+    #>
     [CmdletBinding()]
     param(
         [ValidateRange(1, 200)]

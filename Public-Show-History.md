@@ -2,13 +2,11 @@
 
 ## Summary
 
-Shows recent commit history in a readable GitEasy format.
+Show recent saved points in a readable form.
 
 ## Description
 
-`Show-History` displays recent commits with hash, date, author, and message.
-
-Use it to confirm that `Save-Work` created the expected commit and to inspect recent project activity.
+Show-History returns the most recent saved points (commits) for the active project folder, with the short identifier, date, author, and message for each. Run it after Save-Work to confirm the saved point was recorded, or any time you want to inspect recent work.
 
 ## When to Use
 
@@ -25,9 +23,9 @@ Show-History [-Count <Int32>]
 
 ## Parameters
 
-| Parameter | Type | Required | Notes |
+| Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `Count` | `Int32` | No | See command source for validation and behavior. |
+| `Count` | `Int32` | no | How many recent saved points to show. Defaults to 20. Validated to the range 1-200 so the output stays readable. |
 
 ## Examples
 
@@ -43,22 +41,9 @@ Show-History
 Show-History -Count 5
 ```
 
-### Example 3
-
-```powershell
-Show-History -Count 10
-```
-
-### Example 4
-
-```powershell
-Set-Location C:\Sysadmin\Scripts\GitEasyV2; Show-History -Count 5
-```
-
 ## Safety Notes
 
-- Use a small `-Count` for readable output.
-- A commit in history may still be local only if the branch is ahead of upstream.
+A saved point in the history may still be local only if your active working area is ahead of the published version. Use Save-Work without -NoPush to publish, or check Find-CodeChange and Show-Remote to see the state.
 
 ## Related Commands
 
@@ -68,12 +53,40 @@ Set-Location C:\Sysadmin\Scripts\GitEasyV2; Show-History -Count 5
 
 ## Source File
 
-`Public\Show-History.ps1`
+`Public\Show-History.ps1` (lines 1-46)
 
 ## Source
 
 ```powershell
 function Show-History {
+    <#
+    .SYNOPSIS
+    Show recent saved points in a readable form.
+
+    .DESCRIPTION
+    Show-History returns the most recent saved points (commits) for the active project folder, with the short identifier, date, author, and message for each. Run it after Save-Work to confirm the saved point was recorded, or any time you want to inspect recent work.
+
+    .PARAMETER Count
+    How many recent saved points to show. Defaults to 20. Validated to the range 1-200 so the output stays readable.
+
+    .EXAMPLE
+    Show-History
+
+    .EXAMPLE
+    Show-History -Count 5
+
+    .NOTES
+    A saved point in the history may still be local only if your active working area is ahead of the published version. Use Save-Work without -NoPush to publish, or check Find-CodeChange and Show-Remote to see the state.
+
+    .LINK
+    Save-Work
+
+    .LINK
+    Find-CodeChange
+
+    .LINK
+    Show-Remote
+    #>
     [CmdletBinding()]
     param(
         [ValidateRange(1, 200)]
@@ -91,7 +104,6 @@ function Show-History {
 
     return $history
 }
-
 ```
 
 ## Related Pages
@@ -101,3 +113,6 @@ function Show-History {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: eeb65f5a0428ab57bafa893ec64c0623045184911ba3caddaa97a9918d7f3490 -->
+<!-- ge-module-version: 0.9.0 -->

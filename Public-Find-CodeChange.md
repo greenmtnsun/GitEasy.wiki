@@ -2,13 +2,13 @@
 
 ## Summary
 
-Shows a friendly repository status summary before saving or publishing work.
+Show a friendly summary of what has changed in your project folder.
 
 ## Description
 
-`Find-CodeChange` is the GitEasy-first replacement for starting with raw `git status`.
+Find-CodeChange is the GitEasy-first replacement for raw git status. It returns a structured object describing the project location, the active working area, whether the folder is clean, and counts of changes broken down by staged, unstaged, and untracked.
 
-It reports the repository path, branch, clean state, staged count, unstaged count, untracked count, status rows, and diff statistics.
+    Run it before Save-Work when you want to see what is about to be saved, or any time you want a readable summary of the current state.
 
 ## When to Use
 
@@ -41,17 +41,9 @@ Find-CodeChange
 Set-Location C:\Sysadmin\Scripts\GitEasyV2; Find-CodeChange
 ```
 
-### Example 3
-
-```powershell
-Set-Location C:\Sysadmin\Scripts\DBCCPROJECT; Find-CodeChange
-```
-
 ## Safety Notes
 
-- A clean working tree means no local file changes, but it does not always mean the branch is pushed.
-- If `git status -sb` shows `[ahead N]`, there are local commits that still need to be published.
-- Use `Show-Remote` when you need to verify where a save or push will go.
+A clean working area does not always mean everything has been published. If Find-CodeChange shows IsClean=True but Save-Work still finds work to publish, that is correct - it means there are saved points that have not been published yet.
 
 ## Related Commands
 
@@ -61,18 +53,44 @@ Set-Location C:\Sysadmin\Scripts\DBCCPROJECT; Find-CodeChange
 
 ## Source File
 
-`Public\Find-CodeChange.ps1`
+`Public\Find-CodeChange.ps1` (lines 1-33)
 
 ## Source
 
 ```powershell
 function Find-CodeChange {
+    <#
+    .SYNOPSIS
+    Show a friendly summary of what has changed in your project folder.
+
+    .DESCRIPTION
+    Find-CodeChange is the GitEasy-first replacement for raw git status. It returns a structured object describing the project location, the active working area, whether the folder is clean, and counts of changes broken down by staged, unstaged, and untracked.
+
+    Run it before Save-Work when you want to see what is about to be saved, or any time you want a readable summary of the current state.
+
+    .EXAMPLE
+    Find-CodeChange
+
+    .EXAMPLE
+    Set-Location C:\Sysadmin\Scripts\GitEasyV2; Find-CodeChange
+
+    .NOTES
+    A clean working area does not always mean everything has been published. If Find-CodeChange shows IsClean=True but Save-Work still finds work to publish, that is correct - it means there are saved points that have not been published yet.
+
+    .LINK
+    Save-Work
+
+    .LINK
+    Show-History
+
+    .LINK
+    Show-Remote
+    #>
     [CmdletBinding()]
     param()
 
     return Get-GECodeChange
 }
-
 ```
 
 ## Related Pages
@@ -82,3 +100,6 @@ function Find-CodeChange {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: b74002e37241322bd74562dd78f2830cc5a34e2466b1e8f4a0beab2762e19365 -->
+<!-- ge-module-version: 0.9.0 -->

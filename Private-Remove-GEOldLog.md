@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Remove-GEOldLog` is an internal GitEasy helper.
+Delete diagnostic log files older than the retention threshold.
 
 ## Description
 
-Deletes OldLog entries that are past the retention threshold.
+Removes only *.log files whose LastWriteTime is older than the cutoff. Recent files are never touched. No-ops when the directory does not exist or RetentionDays is zero or negative.
 
 ## Internal Usage
 
@@ -41,12 +41,34 @@ No public command calls this helper directly. It is reached through other helper
 
 ## Source File
 
-`Private\Remove-GEOldLog.ps1` (lines 1-28)
+`Private\Remove-GEOldLog.ps1` (lines 1-50)
 
 ## Source
 
 ```powershell
 function Remove-GEOldLog {
+    <#
+    .SYNOPSIS
+    Delete diagnostic log files older than the retention threshold.
+
+    .DESCRIPTION
+    Removes only *.log files whose LastWriteTime is older than the cutoff. Recent files are never touched. No-ops when the directory does not exist or RetentionDays is zero or negative.
+
+    .PARAMETER Directory
+    The directory to prune.
+
+    .PARAMETER RetentionDays
+    Files older than this many days are removed. Defaults to 30.
+
+    .EXAMPLE
+    Remove-GEOldLog -Directory $logDir -RetentionDays 30
+
+    .NOTES
+    Internal. Destructive but bounded; only touches *.log files.
+
+    .LINK
+    Start-GELogSession
+    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]

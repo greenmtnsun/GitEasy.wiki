@@ -2,13 +2,11 @@
 
 ## Summary
 
-Shows whether GitEasy vault or secret storage configuration is present and usable.
+Report which credential storage GitEasy will use for saved logins.
 
 ## Description
 
-`Get-VaultStatus` reports the current GitEasy vault state without exposing secret values.
-
-Use it to confirm that GitEasy knows where credentials, tokens, or related settings should be stored.
+Get-VaultStatus returns a small object describing the configured credential storage. It never returns the secret values themselves; it only reports the storage name and whether anything is configured.
 
 ## When to Use
 
@@ -38,19 +36,12 @@ Get-VaultStatus
 ### Example 2
 
 ```powershell
-Get-VaultStatus | Format-List
-```
-
-### Example 3
-
-```powershell
 Set-Vault; Get-VaultStatus
 ```
 
 ## Safety Notes
 
-- Status output should never reveal token or secret values.
-- If vault state is missing or ambiguous, fix that before running token or login commands.
+Output is safe to log or share. It does not contain credentials.
 
 ## Related Commands
 
@@ -60,12 +51,37 @@ Set-Vault; Get-VaultStatus
 
 ## Source File
 
-`Public\Get-VaultStatus.ps1`
+`Public\Get-VaultStatus.ps1` (lines 1-38)
 
 ## Source
 
 ```powershell
 function Get-VaultStatus {
+    <#
+    .SYNOPSIS
+    Report which credential storage GitEasy will use for saved logins.
+
+    .DESCRIPTION
+    Get-VaultStatus returns a small object describing the configured credential storage. It never returns the secret values themselves; it only reports the storage name and whether anything is configured.
+
+    .EXAMPLE
+    Get-VaultStatus
+
+    .EXAMPLE
+    Set-Vault; Get-VaultStatus
+
+    .NOTES
+    Output is safe to log or share. It does not contain credentials.
+
+    .LINK
+    Set-Vault
+
+    .LINK
+    Set-Token
+
+    .LINK
+    Test-Login
+    #>
     [CmdletBinding()]
     param()
 
@@ -78,7 +94,6 @@ function Get-VaultStatus {
         Configured       = ($helper.ExitCode -eq 0 -and -not [string]::IsNullOrWhiteSpace($value))
     }
 }
-
 ```
 
 ## Related Pages
@@ -88,3 +103,6 @@ function Get-VaultStatus {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: c0523f12d62291d11d24fa5afa0e162054db290d52370c79f51a09457b6b4cff -->
+<!-- ge-module-version: 0.9.0 -->

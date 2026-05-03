@@ -2,13 +2,13 @@
 
 ## Summary
 
-Checks whether the current Git authentication setup is ready for GitEasy workflows.
+Verify that GitEasy can talk to the published location.
 
 ## Description
 
-`Test-Login` is the GitEasy-first authentication check.
+Test-Login checks whether the current login can read the published location for the active project folder. It reports the project, the active working area, the published location, the provider (GitHub, GitLab, or Other), and whether the connectivity test passed.
 
-Use it before publishing work to confirm that HTTPS token, SSH, GitHub, or GitLab authentication is ready.
+    Run Test-Login before publishing for the first time, after Set-Token or Set-Ssh, or any time Save-Work cannot publish.
 
 ## When to Use
 
@@ -26,9 +26,9 @@ Test-Login [-RemoteName <String>]
 
 ## Parameters
 
-| Parameter | Type | Required | Notes |
+| Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `RemoteName` | `String` | No | See command source for validation and behavior. |
+| `RemoteName` | `String` | no | The name of the published location to test. Defaults to origin. |
 
 ## Examples
 
@@ -41,20 +41,12 @@ Test-Login
 ### Example 2
 
 ```powershell
-Set-Location C:\Sysadmin\Scripts\GitEasyV2; Test-Login
-```
-
-### Example 3
-
-```powershell
 Show-Remote; Test-Login
 ```
 
 ## Safety Notes
 
-- Authentication problems should be fixed before running `Save-Work`.
-- Do not expose tokens in logs or screenshots.
-- Use `Show-Remote` to confirm which provider and repository are being tested.
+A failed Test-Login should be fixed before running Save-Work. The returned object includes the technical exit code for follow-up.
 
 ## Related Commands
 
@@ -65,12 +57,45 @@ Show-Remote; Test-Login
 
 ## Source File
 
-`Public\Test-Login.ps1`
+`Public\Test-Login.ps1` (lines 1-77)
 
 ## Source
 
 ```powershell
 function Test-Login {
+    <#
+    .SYNOPSIS
+    Verify that GitEasy can talk to the published location.
+
+    .DESCRIPTION
+    Test-Login checks whether the current login can read the published location for the active project folder. It reports the project, the active working area, the published location, the provider (GitHub, GitLab, or Other), and whether the connectivity test passed.
+
+    Run Test-Login before publishing for the first time, after Set-Token or Set-Ssh, or any time Save-Work cannot publish.
+
+    .PARAMETER RemoteName
+    The name of the published location to test. Defaults to origin.
+
+    .EXAMPLE
+    Test-Login
+
+    .EXAMPLE
+    Show-Remote; Test-Login
+
+    .NOTES
+    A failed Test-Login should be fixed before running Save-Work. The returned object includes the technical exit code for follow-up.
+
+    .LINK
+    Set-Token
+
+    .LINK
+    Set-Ssh
+
+    .LINK
+    Reset-Login
+
+    .LINK
+    Show-Remote
+    #>
     [CmdletBinding()]
     param(
         [string]$RemoteName = 'origin'
@@ -114,7 +139,6 @@ function Test-Login {
         Message    = $message
     }
 }
-
 ```
 
 ## Related Pages
@@ -124,3 +148,6 @@ function Test-Login {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: bb15a6cb3d0a63f695ce6192604a5411412f58c39633d9433507293b8c835c6b -->
+<!-- ge-module-version: 0.9.0 -->

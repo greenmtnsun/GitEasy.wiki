@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Get-GERemoteSummary` is an internal GitEasy helper.
+Return the list of configured published locations with provider and purpose.
 
 ## Description
 
-Returns RemoteSummary from the active repository.
+Parses git remote -v and returns one PSCustomObject per fetch/push entry, including Repository, Remote, Purpose (fetch or push), Provider (GitHub, GitLab, Other), and Url. Show-Remote wraps this for the user.
 
 ## Internal Usage
 
@@ -40,12 +40,31 @@ Get-GERemoteSummary
 
 ## Source File
 
-`Private\Get-GERemoteSummary.ps1` (lines 1-34)
+`Private\Get-GERemoteSummary.ps1` (lines 1-53)
 
 ## Source
 
 ```powershell
 function Get-GERemoteSummary {
+    <#
+    .SYNOPSIS
+    Return the list of configured published locations with provider and purpose.
+
+    .DESCRIPTION
+    Parses git remote -v and returns one PSCustomObject per fetch/push entry, including Repository, Remote, Purpose (fetch or push), Provider (GitHub, GitLab, Other), and Url. Show-Remote wraps this for the user.
+
+    .PARAMETER Path
+    The folder to query. Defaults to the current location.
+
+    .EXAMPLE
+    Get-GERemoteSummary
+
+    .NOTES
+    Internal. Read-only.
+
+    .LINK
+    Show-Remote
+    #>
     [CmdletBinding()]
     param(
         [string]$Path = (Get-Location).Path

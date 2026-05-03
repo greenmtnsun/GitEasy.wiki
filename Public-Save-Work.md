@@ -2,15 +2,17 @@
 
 ## Summary
 
-Stages, commits, and usually pushes current repository changes with GitEasy safety checks.
+Save your work and (by default) publish it to where the project is shared.
 
 ## Description
 
-`Save-Work` is the main GitEasy command for preserving work.
+Save-Work is the main GitEasy command for preserving work. It runs three steps in one: it stages every change, records them as a saved point with your message, and then publishes the saved point to the project's published location unless you ask it not to.
 
-It is the friendly workflow for `git add`, `git commit`, and normally `git push`, with GitEasy checks around unsafe states.
+    Save-Work does several safety checks before touching anything: it refuses to run inside an unfinished merge, rebase, cherry-pick, revert, or bisect; it refuses to save while there are unfinished conflicts; and it tells you in plain English when something is missing.
 
-It supports `-NoPush` for a local-only checkpoint and writes commit message files without UTF-8 BOM pollution.
+    When your work area has nothing new to save but you have saved-but-not-yet-published changes, Save-Work publishes those for you. When there is nothing local and nothing pending, it tells you "No changes to save."
+
+    Each Save-Work run writes a self-contained log file. Successful runs log silently. Failures throw a plain-English message and point at the log file with the technical detail.
 
 ## When to Use
 
@@ -22,170 +24,314 @@ It supports `-NoPush` for a local-only checkpoint and writes commit message file
 ## Syntax
 
 ```powershell
-Save-Work [-Message <String>] [-NoPush]
+Save-Work [-Message <String>] [-NoPush] [-LogPath <String>] [-WhatIf] [-Confirm]
 ```
 
 ## Parameters
 
-| Parameter | Type | Required | Notes |
+| Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `Message` | `String` | No | See command source for validation and behavior. |
-| `NoPush` | `SwitchParameter` | No | See command source for validation and behavior. |
+| `Message` | `String` | no | The message that describes this saved point. If you omit it, Save-Work uses a default that includes the current timestamp. |
+| `NoPush` | `SwitchParameter` | no | Save your work locally only. Do not publish. |
+| `LogPath` | `String` | no | Override the directory where the diagnostic log for this run is written. Defaults to %LOCALAPPDATA%\GitEasy\Logs and can be overridden site-wide through the GITEASY_LOG_PATH environment variable. |
 
 ## Examples
 
 ### Example 1
 
 ```powershell
-Save-Work -Message 'Update README and examples'
+Save-Work 'Update README'
 ```
 
 ### Example 2
 
 ```powershell
-Save-Work -Message 'Checkpoint DBCC validation work'
+Save-Work 'Local checkpoint before refactor' -NoPush
 ```
 
 ### Example 3
 
 ```powershell
-Save-Work -Message 'Local checkpoint before rebase' -NoPush
+Save-Work
 ```
 
 ## Safety Notes
 
-- The command should block real unresolved merge conflicts.
-- LF/CRLF warnings are not conflicts and should not block saving.
-- Native Git success should be determined by exit code, not stderr text alone.
-- Known enhancement: if the repo is clean but ahead of upstream, `Save-Work` should push pending commits instead of only saying there are no changes to save.
+Safety:
+    - Refuses to run when an unfinished merge, rebase, cherry-pick, revert, or bisect is in progress.
+    - Refuses to run when there are unfinished conflicts; lists the files that need attention.
+    - Treats LF/CRLF warnings as expected output, not as conflicts.
+    - Writes commit messages without UTF-8 BOM.
+    - Hides raw Git output from the user. On failure, the thrown message points at a log file with the full technical detail.
 
 ## Related Commands
 
 - [[Find-CodeChange|Public-Find-CodeChange]]
 - [[Show-History|Public-Show-History]]
 - [[Show-Remote|Public-Show-Remote]]
-- [[Test-Login|Public-Test-Login]]
+- [[Show-Diagnostic|Public-Show-Diagnostic]]
 
 ## Source File
 
-`Public\Save-Work.ps1`
+`Public\Save-Work.ps1` (lines 1-254)
 
 ## Source
 
 ```powershell
 function Save-Work {
-    [CmdletBinding()]
+    <#
+    .SYNOPSIS
+    Save your work and (by default) publish it to where the project is shared.
+
+    .DESCRIPTION
+    Save-Work is the main GitEasy command for preserving work. It runs three steps in one: it stages every change, records them as a saved point with your message, and then publishes the saved point to the project's published location unless you ask it not to.
+
+    Save-Work does several safety checks before touching anything: it refuses to run inside an unfinished merge, rebase, cherry-pick, revert, or bisect; it refuses to save while there are unfinished conflicts; and it tells you in plain English when something is missing.
+
+    When your work area has nothing new to save but you have saved-but-not-yet-published changes, Save-Work publishes those for you. When there is nothing local and nothing pending, it tells you "No changes to save."
+
+    Each Save-Work run writes a self-contained log file. Successful runs log silently. Failures throw a plain-English message and point at the log file with the technical detail.
+
+    .PARAMETER Message
+    The message that describes this saved point. If you omit it, Save-Work uses a default that includes the current timestamp.
+
+    .PARAMETER NoPush
+    Save your work locally only. Do not publish.
+
+    .PARAMETER LogPath
+    Override the directory where the diagnostic log for this run is written. Defaults to %LOCALAPPDATA%\GitEasy\Logs and can be overridden site-wide through the GITEASY_LOG_PATH environment variable.
+
+    .EXAMPLE
+    Save-Work 'Update README'
+
+    .EXAMPLE
+    Save-Work 'Local checkpoint before refactor' -NoPush
+
+    .EXAMPLE
+    Save-Work
+
+    .NOTES
+    Safety:
+    - Refuses to run when an unfinished merge, rebase, cherry-pick, revert, or bisect is in progress.
+    - Refuses to run when there are unfinished conflicts; lists the files that need attention.
+    - Treats LF/CRLF warnings as expected output, not as conflicts.
+    - Writes commit messages without UTF-8 BOM.
+    - Hides raw Git output from the user. On failure, the thrown message points at a log file with the full technical detail.
+
+    .LINK
+    Find-CodeChange
+
+    .LINK
+    Show-History
+
+    .LINK
+    Show-Remote
+
+    .LINK
+    Show-Diagnostic
+    #>
+    [CmdletBinding(SupportsShouldProcess)]
     param(
-        [Parameter()]
-        [ValidateNotNullOrEmpty()]
-        [string]$Message = 'Save work',
+        [Parameter(Position = 0)]
+        [string]$Message,
 
         [Parameter()]
-        [switch]$NoPush
+        [switch]$NoPush,
+
+        [Parameter()]
+        [string]$LogPath = ''
     )
 
-    function Invoke-GEGitCommand {
-        [CmdletBinding()]
-        param(
-            [Parameter(Mandatory)]
-            [string[]]$ArgumentList
-        )
-
-        $StandardOutputFile = [System.IO.Path]::GetTempFileName()
-        $StandardErrorFile = [System.IO.Path]::GetTempFileName()
-
-        try {
-            $Process = Start-Process -FilePath 'git.exe' -ArgumentList $ArgumentList -NoNewWindow -Wait -PassThru -RedirectStandardOutput $StandardOutputFile -RedirectStandardError $StandardErrorFile
-
-            $OutputLines = @()
-
-            if (Test-Path -LiteralPath $StandardOutputFile -PathType Leaf) {
-                $OutputLines += @(Get-Content -LiteralPath $StandardOutputFile -ErrorAction SilentlyContinue)
-            }
-
-            if (Test-Path -LiteralPath $StandardErrorFile -PathType Leaf) {
-                $OutputLines += @(Get-Content -LiteralPath $StandardErrorFile -ErrorAction SilentlyContinue)
-            }
-
-            [PSCustomObject]@{
-                ExitCode = $Process.ExitCode
-                Output   = $OutputLines
-            }
-        }
-        finally {
-            Remove-Item -LiteralPath $StandardOutputFile -Force -ErrorAction SilentlyContinue
-            Remove-Item -LiteralPath $StandardErrorFile -Force -ErrorAction SilentlyContinue
-        }
-    }
-
-    $null = Assert-GESafeSave
-
-    $StatusResult = Invoke-GEGitCommand -ArgumentList @('status', '--porcelain')
-
-    if ($StatusResult.ExitCode -ne 0) {
-        throw 'Unable to read git status. ' + ($StatusResult.Output -join ' ')
-    }
-
-    if ($StatusResult.Output.Count -eq 0) {
-        Write-Host 'No changes to save.'
-        return
-    }
-
-    $AddResult = Invoke-GEGitCommand -ArgumentList @('add', '--all')
-
-    foreach ($Line in $AddResult.Output) {
-        Write-Host $Line
-    }
-
-    if ($AddResult.ExitCode -ne 0) {
-        throw 'git add failed. ' + ($AddResult.Output -join ' ')
-    }
-
-    $CommitMessageFile = Join-Path ([System.IO.Path]::GetTempPath()) ('GitEasyCommitMessage_' + [guid]::NewGuid().ToString() + '.txt')
+    $repoRoot = $null
+    $branch = ''
 
     try {
-        [System.IO.File]::WriteAllText($CommitMessageFile, $Message, [System.Text.UTF8Encoding]::new($false))
-
-        $CommitResult = Invoke-GEGitCommand -ArgumentList @('commit', '-F', $CommitMessageFile)
-
-        foreach ($Line in $CommitResult.Output) {
-            Write-Host $Line
-        }
-
-        if ($CommitResult.ExitCode -ne 0) {
-            throw 'git commit failed. ' + ($CommitResult.Output -join ' ')
+        $rootProbe = Invoke-GEGit -ArgumentList @('rev-parse', '--show-toplevel') -AllowFailure
+        if ($rootProbe.ExitCode -eq 0) {
+            $repoRoot = $rootProbe.Output | Select-Object -First 1
         }
     }
-    finally {
-        Remove-Item -LiteralPath $CommitMessageFile -Force -ErrorAction SilentlyContinue
+    catch {
+        $repoRoot = $null
     }
 
-    $BranchResult = Invoke-GEGitCommand -ArgumentList @('branch', '--show-current')
-
-    if ($BranchResult.ExitCode -ne 0 -or $BranchResult.Output.Count -eq 0) {
-        throw 'Unable to determine current branch. ' + ($BranchResult.Output -join ' ')
+    if ($repoRoot) {
+        try {
+            $branchProbe = Invoke-GEGit -ArgumentList @('symbolic-ref', '--short', 'HEAD') -WorkingDirectory $repoRoot -AllowFailure
+            if ($branchProbe.ExitCode -eq 0) {
+                $branch = $branchProbe.Output | Select-Object -First 1
+            }
+        }
+        catch {
+            $branch = ''
+        }
     }
 
-    $BranchName = $BranchResult.Output[0]
+    $session = Start-GELogSession -Command 'Save-Work' -Repository ([string]$repoRoot) -Branch $branch -LogPath $LogPath
 
-    Write-Host "Saved work on branch $BranchName."
+    $userMessageOnFailure = 'Could not save your work.'
 
-    if ($NoPush) {
-        Write-Host 'NoPush requested. Skipping push.'
-        return
+    try {
+        Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path | Out-Null
+
+        if (-not $repoRoot) {
+            $rootResult = Invoke-GEGit -ArgumentList @('rev-parse', '--show-toplevel') -LogPath $session.Path
+            $repoRoot = $rootResult.Output | Select-Object -First 1
+        }
+
+        if ([string]::IsNullOrWhiteSpace($branch)) {
+            $branchResult = Invoke-GEGit -ArgumentList @('symbolic-ref', '--short', 'HEAD') -WorkingDirectory $repoRoot -LogPath $session.Path -AllowFailure
+            if ($branchResult.ExitCode -eq 0) {
+                $branch = $branchResult.Output | Select-Object -First 1
+            }
+        }
+
+        if ([string]::IsNullOrWhiteSpace($branch)) {
+            throw 'Cannot save right now. No working area is active. Use Switch-Work or New-WorkBranch to start one.'
+        }
+
+        $userMessageOnFailure = 'Could not check the workspace state.'
+
+        $statusResult = Invoke-GEGit -ArgumentList @('status', '--porcelain=v1') -WorkingDirectory $repoRoot -LogPath $session.Path
+        $statusLines = @($statusResult.Output | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+        $isClean = ($statusLines.Count -eq 0)
+
+        $upstreamResult = Invoke-GEGit -ArgumentList @('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}') -WorkingDirectory $repoRoot -LogPath $session.Path -AllowFailure
+        $hasUpstream = $false
+        if ($upstreamResult.ExitCode -eq 0) {
+            $upstreamValue = $upstreamResult.Output | Select-Object -First 1
+            if (-not [string]::IsNullOrWhiteSpace($upstreamValue)) {
+                $hasUpstream = $true
+            }
+        }
+
+        $remoteResult = Invoke-GEGit -ArgumentList @('remote') -WorkingDirectory $repoRoot -LogPath $session.Path -AllowFailure
+        $remotes = @($remoteResult.Output | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+        $hasRemote = ($remotes.Count -gt 0)
+        $remoteName = ''
+        if ($hasRemote) {
+            if ($remotes -contains 'origin') {
+                $remoteName = 'origin'
+            }
+            else {
+                $remoteName = $remotes[0]
+            }
+        }
+
+        $aheadCount = 0
+        if ($hasRemote) {
+            if ($hasUpstream) {
+                $aheadResult = Invoke-GEGit -ArgumentList @('rev-list', '--count', '@{u}..HEAD') -WorkingDirectory $repoRoot -LogPath $session.Path -AllowFailure
+                if ($aheadResult.ExitCode -eq 0) {
+                    $aheadValue = ($aheadResult.Output | Select-Object -First 1) -as [int]
+                    if ($null -ne $aheadValue) {
+                        $aheadCount = $aheadValue
+                    }
+                }
+            }
+            else {
+                $unpublishedResult = Invoke-GEGit -ArgumentList @('rev-list', '--count', 'HEAD', '--not', '--remotes') -WorkingDirectory $repoRoot -LogPath $session.Path -AllowFailure
+                if ($unpublishedResult.ExitCode -eq 0) {
+                    $unpublishedValue = ($unpublishedResult.Output | Select-Object -First 1) -as [int]
+                    if ($null -ne $unpublishedValue) {
+                        $aheadCount = $unpublishedValue
+                    }
+                }
+            }
+        }
+
+        if ($isClean -and $aheadCount -eq 0) {
+            Write-Host 'No changes to save.'
+        }
+        elseif ($isClean -and $aheadCount -gt 0) {
+            if ($NoPush) {
+                Write-Host "Saved locally only. $aheadCount saved change(s) have not been published."
+            }
+            elseif (-not $hasRemote) {
+                Write-Host 'No published location is configured. Saved locally only.'
+            }
+            else {
+                $userMessageOnFailure = 'Could not publish your saved work.'
+
+                if (-not $PSCmdlet.ShouldProcess($repoRoot, 'Publish saved work')) {
+                    Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
+                    return
+                }
+
+                if (-not $hasUpstream) {
+                    Invoke-GEGit -ArgumentList @('push', '-u', $remoteName, $branch) -WorkingDirectory $repoRoot -LogPath $session.Path | Out-Null
+                }
+                else {
+                    Invoke-GEGit -ArgumentList @('push') -WorkingDirectory $repoRoot -LogPath $session.Path | Out-Null
+                }
+
+                Write-Host "Published $aheadCount saved change(s) to '$branch'."
+            }
+        }
+        else {
+            $userMessageOnFailure = 'Could not save your changes.'
+
+            if (-not $PSCmdlet.ShouldProcess($repoRoot, 'Save work')) {
+                Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
+                return
+            }
+
+            if ([string]::IsNullOrWhiteSpace($Message)) {
+                $Message = 'Save work ' + (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+            }
+
+            Invoke-GEGit -ArgumentList @('add', '--all') -WorkingDirectory $repoRoot -LogPath $session.Path | Out-Null
+
+            $messageFile = Join-Path ([System.IO.Path]::GetTempPath()) ('GitEasyCommit_' + [guid]::NewGuid().ToString('N') + '.txt')
+
+            try {
+                [System.IO.File]::WriteAllText($messageFile, $Message, [System.Text.UTF8Encoding]::new($false))
+                Invoke-GEGit -ArgumentList @('commit', '-F', $messageFile) -WorkingDirectory $repoRoot -LogPath $session.Path | Out-Null
+            }
+            finally {
+                Remove-Item -LiteralPath $messageFile -Force -ErrorAction SilentlyContinue
+            }
+
+            Write-Host "Saved your work to '$branch'."
+
+            if ($NoPush) {
+                Write-Host 'Saved locally only - your work has not been published.'
+            }
+            elseif (-not $hasRemote) {
+                Write-Host 'No published location is configured. Saved locally only.'
+            }
+            else {
+                $userMessageOnFailure = 'Could not publish your saved work.'
+
+                if (-not $hasUpstream) {
+                    Invoke-GEGit -ArgumentList @('push', '-u', $remoteName, $branch) -WorkingDirectory $repoRoot -LogPath $session.Path | Out-Null
+                }
+                else {
+                    Invoke-GEGit -ArgumentList @('push') -WorkingDirectory $repoRoot -LogPath $session.Path | Out-Null
+                }
+
+                Write-Host "Published your work to '$branch'."
+            }
+        }
+
+        Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS'
     }
+    catch {
+        $err = $_
 
-    $PushResult = Invoke-GEGitCommand -ArgumentList @('push')
+        $innerMessage = $err.Exception.Message
+        if ($innerMessage -like 'git *') {
+            $finalMsg = $userMessageOnFailure
+        }
+        else {
+            $finalMsg = $innerMessage
+        }
 
-    foreach ($Line in $PushResult.Output) {
-        Write-Host $Line
-    }
+        Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $finalMsg -ErrorMessage $innerMessage
 
-    if ($PushResult.ExitCode -ne 0) {
-        throw 'git push failed. ' + ($PushResult.Output -join ' ')
+        throw "$finalMsg Details: $($session.Path)"
     }
 }
-
 ```
 
 ## Related Pages
@@ -195,3 +341,6 @@ function Save-Work {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: 9827792af9a4564a7ce37f639eb4b622187cfb809f5cfcb7e2e99e5fe254cf3d -->
+<!-- ge-module-version: 0.9.0 -->

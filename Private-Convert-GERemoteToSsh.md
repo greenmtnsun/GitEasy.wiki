@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Convert-GERemoteToSsh` is an internal GitEasy helper.
+Convert an HTTPS Git URL to its SSH form.
 
 ## Description
 
-Converts a RemoteToSsh representation to another form.
+Translates https://host/path to git@host:path. Returns SSH URLs unchanged. Throws when the input is not a recognized HTTPS URL.
 
 ## Internal Usage
 
@@ -40,12 +40,31 @@ Convert-GERemoteToSsh -RemoteUrl $currentUrl
 
 ## Source File
 
-`Private\Convert-GERemoteToSsh.ps1` (lines 1-14)
+`Private\Convert-GERemoteToSsh.ps1` (lines 1-33)
 
 ## Source
 
 ```powershell
 function Convert-GERemoteToSsh {
+    <#
+    .SYNOPSIS
+    Convert an HTTPS Git URL to its SSH form.
+
+    .DESCRIPTION
+    Translates https://host/path to git@host:path. Returns SSH URLs unchanged. Throws when the input is not a recognized HTTPS URL.
+
+    .PARAMETER RemoteUrl
+    The URL to convert.
+
+    .EXAMPLE
+    Convert-GERemoteToSsh -RemoteUrl 'https://github.com/example/repo.git'
+
+    .NOTES
+    Internal. Pure transformation. No I/O.
+
+    .LINK
+    Set-Ssh
+    #>
     [CmdletBinding()]
     param([Parameter(Mandatory)] [string]$RemoteUrl)
 

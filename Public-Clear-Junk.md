@@ -2,13 +2,13 @@
 
 ## Summary
 
-Removes common temporary, generated, or junk files before saving work.
+Remove obvious temporary or generated files before saving work.
 
 ## Description
 
-`Clear-Junk` is the GitEasy cleanup command. It is intended to remove obvious temporary artifacts before a repository state check or save.
+Clear-Junk is the GitEasy cleanup command. When wired up, it will conservatively remove generated outputs, editor leftovers, and similar clutter so Find-CodeChange and Save-Work see a cleaner working area.
 
-Use it when build outputs, backup files, editor leftovers, or other clutter make the repository status harder to read.
+    Clear-Junk is part of the classic GitEasy public API but its V2 engine is not wired yet.
 
 ## When to Use
 
@@ -40,17 +40,9 @@ Clear-Junk
 Clear-Junk; Find-CodeChange
 ```
 
-### Example 3
-
-```powershell
-Set-Location C:\Sysadmin\Scripts\GitEasyV2; Clear-Junk; Find-CodeChange
-```
-
 ## Safety Notes
 
-- Cleanup should be conservative and should not delete source files.
-- Run `Find-CodeChange` after cleanup to confirm what remains.
-- If the command removes anything unexpected, stop and inspect before saving work.
+When implemented, Clear-Junk will be conservative: never delete source files, always log what was removed, and always be safely re-runnable.
 
 ## Related Commands
 
@@ -60,17 +52,43 @@ Set-Location C:\Sysadmin\Scripts\GitEasyV2; Clear-Junk; Find-CodeChange
 
 ## Source File
 
-`Public\Clear-Junk.ps1`
+`Public\Clear-Junk.ps1` (lines 1-32)
 
 ## Source
 
 ```powershell
 function Clear-Junk {
+    <#
+    .SYNOPSIS
+    Remove obvious temporary or generated files before saving work.
+
+    .DESCRIPTION
+    Clear-Junk is the GitEasy cleanup command. When wired up, it will conservatively remove generated outputs, editor leftovers, and similar clutter so Find-CodeChange and Save-Work see a cleaner working area.
+
+    Clear-Junk is part of the classic GitEasy public API but its V2 engine is not wired yet.
+
+    .EXAMPLE
+    Clear-Junk
+
+    .EXAMPLE
+    Clear-Junk; Find-CodeChange
+
+    .NOTES
+    When implemented, Clear-Junk will be conservative: never delete source files, always log what was removed, and always be safely re-runnable.
+
+    .LINK
+    Find-CodeChange
+
+    .LINK
+    Save-Work
+
+    .LINK
+    Undo-Changes
+    #>
     [CmdletBinding()]
     param()
     throw 'Clear-Junk exists as part of the classic GitEasy public API, but its V2 engine implementation is not wired yet.'
 }
-
 ```
 
 ## Related Pages
@@ -80,3 +98,6 @@ function Clear-Junk {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: b505b5a9d1a698c7d70ffe7354f390dad63f82bf01bba0a8810546a5ce61361e -->
+<!-- ge-module-version: 0.9.0 -->

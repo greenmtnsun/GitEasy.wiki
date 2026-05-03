@@ -2,13 +2,13 @@
 
 ## Summary
 
-Resets GitEasy login or authentication state so it can be configured again cleanly.
+Forget any saved login for the active project folder so it can be set up again.
 
 ## Description
 
-`Reset-Login` is used when GitEasy authentication is stale, wrong, or pointing at the wrong provider.
+Reset-Login asks the system credential helper to forget the saved login for the host of the active project folder. Use it when the saved login has gone stale (token rotated, password changed) or when GitEasy keeps using the wrong identity.
 
-It should clear or reset the GitEasy login state without damaging repository history.
+    Reset-Login currently supports HTTPS published locations only.
 
 ## When to Use
 
@@ -20,14 +20,15 @@ It should clear or reset the GitEasy login state without damaging repository his
 ## Syntax
 
 ```powershell
-Reset-Login [-RemoteName <String>]
+Reset-Login [-RemoteName <String>] [-LogPath <String>] [-WhatIf] [-Confirm]
 ```
 
 ## Parameters
 
-| Parameter | Type | Required | Notes |
+| Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `RemoteName` | `String` | No | See command source for validation and behavior. |
+| `RemoteName` | `String` | no | The name of the published location whose login should be forgotten. Defaults to origin. |
+| `LogPath` | `String` | no | Override the directory where the diagnostic log for this run is written. |
 
 ## Examples
 
@@ -43,17 +44,12 @@ Reset-Login
 Reset-Login; Test-Login
 ```
 
-### Example 3
-
-```powershell
-Reset-Login; Set-Token; Test-Login
-```
-
 ## Safety Notes
 
-- Resetting login state may require re-entering tokens, PINs, or SSH credentials.
-- Do not run this in the middle of an unresolved save or merge operation.
-- After reset, always run `Test-Login` before `Save-Work`.
+Safety:
+    - After Reset-Login, you may be prompted again for credentials on the next operation. That is expected.
+    - Do not run during an active save or merge.
+    - Always run Test-Login after Reset-Login before saving more work.
 
 ## Related Commands
 
@@ -63,50 +59,113 @@ Reset-Login; Set-Token; Test-Login
 
 ## Source File
 
-`Public\Reset-Login.ps1`
+`Public\Reset-Login.ps1` (lines 1-102)
 
 ## Source
 
 ```powershell
 function Reset-Login {
+    <#
+    .SYNOPSIS
+    Forget any saved login for the active project folder so it can be set up again.
+
+    .DESCRIPTION
+    Reset-Login asks the system credential helper to forget the saved login for the host of the active project folder. Use it when the saved login has gone stale (token rotated, password changed) or when GitEasy keeps using the wrong identity.
+
+    Reset-Login currently supports HTTPS published locations only.
+
+    .PARAMETER RemoteName
+    The name of the published location whose login should be forgotten. Defaults to origin.
+
+    .PARAMETER LogPath
+    Override the directory where the diagnostic log for this run is written.
+
+    .EXAMPLE
+    Reset-Login
+
+    .EXAMPLE
+    Reset-Login; Test-Login
+
+    .NOTES
+    Safety:
+    - After Reset-Login, you may be prompted again for credentials on the next operation. That is expected.
+    - Do not run during an active save or merge.
+    - Always run Test-Login after Reset-Login before saving more work.
+
+    .LINK
+    Set-Token
+
+    .LINK
+    Set-Ssh
+
+    .LINK
+    Test-Login
+    #>
     [CmdletBinding(SupportsShouldProcess)]
-    param([string]$RemoteName = 'origin')
-
-    $root = Get-GERepoRoot
-    $remoteUrl = Get-GERemoteUrl -RemoteName $RemoteName -Path $root
-
-    if ([string]::IsNullOrWhiteSpace($remoteUrl)) {
-        throw "Remote '$RemoteName' is not configured."
-    }
-
-    if ($remoteUrl -notmatch '^https://(?<Host>[^/]+)/') {
-        throw "Reset-Login currently supports HTTPS remotes only. Current remote: $remoteUrl"
-    }
-
-    $hostName = $Matches.Host
-
-    if (-not $PSCmdlet.ShouldProcess($hostName, 'Reject cached Git HTTPS credential')) {
-        return
-    }
-
-    $inputLines = @(
-        'protocol=https'
-        "host=$hostName"
-        ''
+    param(
+        [string]$RemoteName = 'origin',
+        [string]$LogPath = ''
     )
 
-    $inputLines | git credential reject
+    $repoRoot = $null
+    try { $repoRoot = Get-GERepoRoot } catch { $repoRoot = $null }
 
-    if ($LASTEXITCODE -ne 0) {
-        throw "Git credential reject failed for host: $hostName"
+    $session = Start-GELogSession -Command 'Reset-Login' -Repository ([string]$repoRoot) -LogPath $LogPath
+
+    $userMessageOnFailure = 'Could not refresh the saved login.'
+
+    try {
+        if (-not $repoRoot) {
+            $repoRoot = Get-GERepoRoot
+        }
+
+        $remoteUrl = Get-GERemoteUrl -RemoteName $RemoteName -Path $repoRoot
+
+        if ([string]::IsNullOrWhiteSpace($remoteUrl)) {
+            throw "Remote '$RemoteName' is not configured."
+        }
+
+        if ($remoteUrl -notmatch '^https://(?<Host>[^/]+)/') {
+            throw "Reset-Login currently supports HTTPS remotes only. Current remote: $remoteUrl"
+        }
+
+        $hostName = $Matches.Host
+
+        if (-not $PSCmdlet.ShouldProcess($hostName, 'Reject cached HTTPS credential')) {
+            Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
+            return
+        }
+
+        $inputLines = @(
+            'protocol=https'
+            "host=$hostName"
+            ''
+        )
+
+        $credOutput = $inputLines | & git credential reject 2>&1
+        $credExit = $LASTEXITCODE
+
+        Add-GELogStep -Path $session.Path -Step "git credential reject (host=$hostName)" -ExitCode $credExit -Output @($credOutput | ForEach-Object { $_.ToString() })
+
+        if ($credExit -ne 0) {
+            throw "Credential reject failed for host: $hostName"
+        }
+
+        $result = [PSCustomObject]@{
+            Host    = $hostName
+            Message = 'Saved login was rejected. Run Test-Login to be prompted again.'
+        }
+
+        Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS'
+        return $result
     }
-
-    [PSCustomObject]@{
-        Host    = $hostName
-        Message = 'Cached credential reject request sent. Run Test-Login to prompt again.'
+    catch {
+        $err = $_
+        $msg = if ($err.Exception.Message -like 'git *') { $userMessageOnFailure } else { $err.Exception.Message }
+        Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $msg -ErrorMessage $err.Exception.Message
+        throw "$msg Details: $($session.Path)"
     }
 }
-
 ```
 
 ## Related Pages
@@ -116,3 +175,6 @@ function Reset-Login {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: d39b56a8daa2353c27d73384f04dc20431dda35cdfc8eb900a7e7d13dbd65c90 -->
+<!-- ge-module-version: 0.9.0 -->

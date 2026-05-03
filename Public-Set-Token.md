@@ -2,13 +2,11 @@
 
 ## Summary
 
-Stores or updates a token used for HTTPS-based GitEasy authentication.
+Configure or update the HTTPS published location for token-based login.
 
 ## Description
 
-`Set-Token` configures token-based Git access for providers such as GitHub and GitLab.
-
-It should store the token securely and avoid printing secret values back to the console.
+Set-Token registers an HTTPS published-location URL for the active project folder. It rejects URLs that embed credentials (like https://token@host/path) and only accepts clean HTTPS URLs, so secrets never end up in published configuration. Use this before Test-Login when first setting up a project against GitHub or GitLab over HTTPS.
 
 ## When to Use
 
@@ -20,41 +18,37 @@ It should store the token securely and avoid printing secret values back to the 
 ## Syntax
 
 ```powershell
-Set-Token [-RemoteUrl <String>] [-RemoteName <String>]
+Set-Token -RemoteUrl <String> [-RemoteName <String>] [-LogPath <String>] [-WhatIf] [-Confirm]
 ```
 
 ## Parameters
 
-| Parameter | Type | Required | Notes |
+| Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `RemoteUrl` | `String` | No | See command source for validation and behavior. |
-| `RemoteName` | `String` | No | See command source for validation and behavior. |
+| `RemoteUrl` | `String` | yes | The HTTPS URL of the published location. Must start with https:// and must not embed a username, password, or token. |
+| `RemoteName` | `String` | no | The name of the published location to configure. Defaults to origin. |
+| `LogPath` | `String` | no | Override the directory where the diagnostic log for this run is written. Defaults to %LOCALAPPDATA%\GitEasy\Logs. |
 
 ## Examples
 
 ### Example 1
 
 ```powershell
-Set-Token -Provider 'GitHub'
+Set-Token -RemoteUrl 'https://github.com/example/repo.git'
 ```
 
 ### Example 2
 
 ```powershell
-Set-Token -Provider 'GitLab'
-```
-
-### Example 3
-
-```powershell
-Set-Token; Test-Login
+Set-Token -RemoteUrl 'https://gitlab.com/example/repo.git' -RemoteName origin
 ```
 
 ## Safety Notes
 
-- Never commit tokens to the repository.
-- Never paste tokens into scripts that will be saved.
-- After changing a token, run `Test-Login`.
+Safety:
+    - Never paste tokens into the URL itself. Use a credential helper instead.
+    - After Set-Token, run Test-Login to confirm authentication works.
+    - Failures point at a log file with the full technical detail.
 
 ## Related Commands
 
@@ -65,16 +59,57 @@ Set-Token; Test-Login
 
 ## Source File
 
-`Public\Set-Token.ps1`
+`Public\Set-Token.ps1` (lines 1-97)
 
 ## Source
 
 ```powershell
 function Set-Token {
+    <#
+    .SYNOPSIS
+    Configure or update the HTTPS published location for token-based login.
+
+    .DESCRIPTION
+    Set-Token registers an HTTPS published-location URL for the active project folder. It rejects URLs that embed credentials (like https://token@host/path) and only accepts clean HTTPS URLs, so secrets never end up in published configuration. Use this before Test-Login when first setting up a project against GitHub or GitLab over HTTPS.
+
+    .PARAMETER RemoteUrl
+    The HTTPS URL of the published location. Must start with https:// and must not embed a username, password, or token.
+
+    .PARAMETER RemoteName
+    The name of the published location to configure. Defaults to origin.
+
+    .PARAMETER LogPath
+    Override the directory where the diagnostic log for this run is written. Defaults to %LOCALAPPDATA%\GitEasy\Logs.
+
+    .EXAMPLE
+    Set-Token -RemoteUrl 'https://github.com/example/repo.git'
+
+    .EXAMPLE
+    Set-Token -RemoteUrl 'https://gitlab.com/example/repo.git' -RemoteName origin
+
+    .NOTES
+    Safety:
+    - Never paste tokens into the URL itself. Use a credential helper instead.
+    - After Set-Token, run Test-Login to confirm authentication works.
+    - Failures point at a log file with the full technical detail.
+
+    .LINK
+    Set-Vault
+
+    .LINK
+    Get-VaultStatus
+
+    .LINK
+    Test-Login
+
+    .LINK
+    Reset-Login
+    #>
     [CmdletBinding(SupportsShouldProcess)]
     param(
         [Parameter(Mandatory)] [string]$RemoteUrl,
-        [string]$RemoteName = 'origin'
+        [string]$RemoteName = 'origin',
+        [string]$LogPath = ''
     )
 
     Test-GERemoteUrlSafe -RemoteUrl $RemoteUrl | Out-Null
@@ -83,29 +118,49 @@ function Set-Token {
         throw 'Set-Token only accepts clean HTTPS remote URLs.'
     }
 
-    $root = Get-GERepoRoot
+    $repoRoot = $null
+    try { $repoRoot = Get-GERepoRoot } catch { $repoRoot = $null }
 
-    if (-not $PSCmdlet.ShouldProcess($root, "Set $RemoteName to HTTPS remote URL")) {
-        return
+    $session = Start-GELogSession -Command 'Set-Token' -Repository ([string]$repoRoot) -LogPath $LogPath
+
+    $userMessageOnFailure = 'Could not configure the published location.'
+
+    try {
+        if (-not $repoRoot) {
+            $repoRoot = Get-GERepoRoot
+        }
+
+        if (-not $PSCmdlet.ShouldProcess($repoRoot, "Set $RemoteName to HTTPS remote URL")) {
+            Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
+            return
+        }
+
+        $existing = Get-GERemoteUrl -RemoteName $RemoteName -Path $repoRoot
+
+        if ([string]::IsNullOrWhiteSpace($existing)) {
+            Invoke-GEGit -ArgumentList @('remote', 'add', $RemoteName, $RemoteUrl) -WorkingDirectory $repoRoot -LogPath $session.Path | Out-Null
+        }
+        else {
+            Invoke-GEGit -ArgumentList @('remote', 'set-url', $RemoteName, $RemoteUrl) -WorkingDirectory $repoRoot -LogPath $session.Path | Out-Null
+        }
+
+        $result = [PSCustomObject]@{
+            Repository = $repoRoot
+            Remote     = $RemoteName
+            Url        = $RemoteUrl
+            Message    = 'HTTPS remote configured. Run Test-Login to validate credentials.'
+        }
+
+        Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS'
+        return $result
     }
-
-    $existing = Get-GERemoteUrl -RemoteName $RemoteName -Path $root
-
-    if ([string]::IsNullOrWhiteSpace($existing)) {
-        Invoke-GEGit -ArgumentList @('remote', 'add', $RemoteName, $RemoteUrl) -WorkingDirectory $root | Out-Null
-    }
-    else {
-        Invoke-GEGit -ArgumentList @('remote', 'set-url', $RemoteName, $RemoteUrl) -WorkingDirectory $root | Out-Null
-    }
-
-    [PSCustomObject]@{
-        Repository = $root
-        Remote     = $RemoteName
-        Url        = $RemoteUrl
-        Message    = 'HTTPS remote configured. Run Test-Login to validate credentials.'
+    catch {
+        $err = $_
+        $msg = if ($err.Exception.Message -like 'git *') { $userMessageOnFailure } else { $err.Exception.Message }
+        Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $msg -ErrorMessage $err.Exception.Message
+        throw "$msg Details: $($session.Path)"
     }
 }
-
 ```
 
 ## Related Pages
@@ -115,3 +170,6 @@ function Set-Token {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: 0fd36467def45bd36f094fef329cadd6ff56ddda948168d4a13130198af6e757 -->
+<!-- ge-module-version: 0.9.0 -->

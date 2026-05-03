@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Get-GEBranchName` is an internal GitEasy helper.
+Return the active working area name for the repository.
 
 ## Description
 
-Returns BranchName from the active repository.
+Tries git branch --show-current, falling back to git symbolic-ref --short HEAD. Throws when the repository is in a detached state.
 
 ## Internal Usage
 
@@ -44,12 +44,31 @@ Get-GEBranchName -Path $root
 
 ## Source File
 
-`Private\Get-GEBranchName.ps1` (lines 1-15)
+`Private\Get-GEBranchName.ps1` (lines 1-34)
 
 ## Source
 
 ```powershell
 function Get-GEBranchName {
+    <#
+    .SYNOPSIS
+    Return the active working area name for the repository.
+
+    .DESCRIPTION
+    Tries git branch --show-current, falling back to git symbolic-ref --short HEAD. Throws when the repository is in a detached state.
+
+    .PARAMETER Path
+    The folder to query. Defaults to the current location.
+
+    .EXAMPLE
+    $branch = Get-GEBranchName
+
+    .NOTES
+    Internal. Read-only.
+
+    .LINK
+    Find-CodeChange
+    #>
     [CmdletBinding()]
     param([string]$Path = (Get-Location).Path)
     $root = Get-GERepoRoot -Path $Path

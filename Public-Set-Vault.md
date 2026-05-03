@@ -2,13 +2,11 @@
 
 ## Summary
 
-Configures GitEasy vault or secret storage settings.
+Choose where saved logins are stored.
 
 ## Description
 
-`Set-Vault` tells GitEasy where or how secret workflow configuration should be stored.
-
-Use it instead of hardcoding tokens, passwords, or provider secrets in scripts.
+Set-Vault tells the system which credential storage to use for saved logins. The default (manager) is appropriate for most modern Windows installs. Use this when first setting up GitEasy on a new machine, or when moving between credential storage backends.
 
 ## When to Use
 
@@ -20,40 +18,34 @@ Use it instead of hardcoding tokens, passwords, or provider secrets in scripts.
 ## Syntax
 
 ```powershell
-Set-Vault [-Helper <String>]
+Set-Vault [-Helper <String>] [-WhatIf] [-Confirm]
 ```
 
 ## Parameters
 
-| Parameter | Type | Required | Notes |
+| Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| `Helper` | `String` | No | See command source for validation and behavior. |
+| `Helper` | `String` | no | The credential storage name. One of: manager, manager-core, wincred, cache. |
 
 ## Examples
 
 ### Example 1
 
 ```powershell
-Set-Vault -Name 'GitEasy'
+Set-Vault
 ```
 
 ### Example 2
 
 ```powershell
-Set-Vault -Path 'C:\Sysadmin\Scripts\GitEasyVault'
-```
-
-### Example 3
-
-```powershell
-Set-Vault; Get-VaultStatus
+Set-Vault -Helper wincred
 ```
 
 ## Safety Notes
 
-- Never commit vault files that contain secrets.
-- Prefer secure storage over plain text files.
-- Use `Get-VaultStatus` to verify configuration without exposing secrets.
+Safety:
+    - Never store secrets in plain-text files. Pick a storage backend that the operating system protects.
+    - Use Get-VaultStatus to confirm the choice without exposing any secret values.
 
 ## Related Commands
 
@@ -63,12 +55,42 @@ Set-Vault; Get-VaultStatus
 
 ## Source File
 
-`Public\Set-Vault.ps1`
+`Public\Set-Vault.ps1` (lines 1-50)
 
 ## Source
 
 ```powershell
 function Set-Vault {
+    <#
+    .SYNOPSIS
+    Choose where saved logins are stored.
+
+    .DESCRIPTION
+    Set-Vault tells the system which credential storage to use for saved logins. The default (manager) is appropriate for most modern Windows installs. Use this when first setting up GitEasy on a new machine, or when moving between credential storage backends.
+
+    .PARAMETER Helper
+    The credential storage name. One of: manager, manager-core, wincred, cache.
+
+    .EXAMPLE
+    Set-Vault
+
+    .EXAMPLE
+    Set-Vault -Helper wincred
+
+    .NOTES
+    Safety:
+    - Never store secrets in plain-text files. Pick a storage backend that the operating system protects.
+    - Use Get-VaultStatus to confirm the choice without exposing any secret values.
+
+    .LINK
+    Get-VaultStatus
+
+    .LINK
+    Set-Token
+
+    .LINK
+    Test-Login
+    #>
     [CmdletBinding(SupportsShouldProcess)]
     param(
         [ValidateSet('manager', 'manager-core', 'wincred', 'cache')]
@@ -88,7 +110,6 @@ function Set-Vault {
         Message          = "Git credential helper set to $Helper."
     }
 }
-
 ```
 
 ## Related Pages
@@ -98,3 +119,6 @@ function Set-Vault {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: 737ca5f78dd4af00037da0a6ac0daf5be225cee48278d27236123c0cccfed8d8 -->
+<!-- ge-module-version: 0.9.0 -->

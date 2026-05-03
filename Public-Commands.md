@@ -1,21 +1,31 @@
 # Public Commands
 
-These are the supported GitEasy user-facing commands.
+These pages document the supported GitEasy command surface. Prefer GitEasy commands before raw Git commands.
 
-| Command | Summary |
-| --- | --- |
-| [[Clear-Junk|Public-Clear-Junk]] | Removes common temporary, generated, or junk files before saving work. |
-| [[Find-CodeChange|Public-Find-CodeChange]] | Shows a friendly repository status summary before saving or publishing work. |
-| [[Get-VaultStatus|Public-Get-VaultStatus]] | Shows whether GitEasy vault or secret storage configuration is present and usable. |
-| [[New-WorkBranch|Public-New-WorkBranch]] | Creates a new working branch for an isolated task, fix, or documentation change. |
-| [[Reset-Login|Public-Reset-Login]] | Resets GitEasy login or authentication state so it can be configured again cleanly. |
-| [[Restore-File|Public-Restore-File]] | Restores a specific file from Git without undoing unrelated work. |
-| [[Save-Work|Public-Save-Work]] | Stages, commits, and usually pushes current repository changes with GitEasy safety checks. |
-| [[Set-Ssh|Public-Set-Ssh]] | Configures SSH-based Git access for GitEasy workflows. |
-| [[Set-Token|Public-Set-Token]] | Stores or updates a token used for HTTPS-based GitEasy authentication. |
-| [[Set-Vault|Public-Set-Vault]] | Configures GitEasy vault or secret storage settings. |
-| [[Show-History|Public-Show-History]] | Shows recent commit history in a readable GitEasy format. |
-| [[Show-Remote|Public-Show-Remote]] | Shows the configured Git remotes for the current repository. |
-| [[Switch-Work|Public-Switch-Work]] | Switches to another existing work branch. |
-| [[Test-Login|Public-Test-Login]] | Checks whether the current Git authentication setup is ready for GitEasy workflows. |
-| [[Undo-Changes|Public-Undo-Changes]] | Safely backs out local changes through the GitEasy undo workflow. |
+| Command | Source file | Synopsis |
+| --- | --- | --- |
+| [[Clear-Junk|Public-Clear-Junk]] | `Public\Clear-Junk.ps1` | Remove obvious temporary or generated files before saving work. |
+| [[Find-CodeChange|Public-Find-CodeChange]] | `Public\Find-CodeChange.ps1` | Show a friendly summary of what has changed in your project folder. |
+| [[Get-VaultStatus|Public-Get-VaultStatus]] | `Public\Get-VaultStatus.ps1` | Report which credential storage GitEasy will use for saved logins. |
+| [[New-WorkBranch|Public-New-WorkBranch]] | `Public\New-WorkBranch.ps1` | Start a new working area for an isolated task, fix, or doc change. |
+| [[Reset-Login|Public-Reset-Login]] | `Public\Reset-Login.ps1` | Forget any saved login for the active project folder so it can be set up again. |
+| [[Restore-File|Public-Restore-File]] | `Public\Restore-File.ps1` | Restore a single file to its last saved state without touching anything else. |
+| [[Save-Work|Public-Save-Work]] | `Public\Save-Work.ps1` | Save your work and (by default) publish it to where the project is shared. |
+| [[Set-Ssh|Public-Set-Ssh]] | `Public\Set-Ssh.ps1` | Configure or convert the published location to SSH-based access. |
+| [[Set-Token|Public-Set-Token]] | `Public\Set-Token.ps1` | Configure or update the HTTPS published location for token-based login. |
+| [[Set-Vault|Public-Set-Vault]] | `Public\Set-Vault.ps1` | Choose where saved logins are stored. |
+| [[Show-Diagnostic|Public-Show-Diagnostic]] | `Public\Show-Diagnostic.ps1` | Open or list the diagnostic log files written by GitEasy. |
+| [[Show-History|Public-Show-History]] | `Public\Show-History.ps1` | Show recent saved points in a readable form. |
+| [[Show-Remote|Public-Show-Remote]] | `Public\Show-Remote.ps1` | Show where the active project folder is published. |
+| [[Switch-Work|Public-Switch-Work]] | `Public\Switch-Work.ps1` | Switch to another existing working area. |
+| [[Test-Login|Public-Test-Login]] | `Public\Test-Login.ps1` | Verify that GitEasy can talk to the published location. |
+| [[Undo-Changes|Public-Undo-Changes]] | `Public\Undo-Changes.ps1` | Throw away local changes and return the working area to a clean state. |
+
+## Related Pages
+
+- [[Home]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]
+- [[Troubleshooting]]
+
+<!-- ge-module-version: 0.9.0 -->

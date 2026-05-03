@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Get-GECodeChange` is an internal GitEasy helper.
+Return a structured summary of the active workspace state.
 
 ## Description
 
-Returns CodeChange from the active repository.
+Reads git status --short and git diff --stat (both staged and unstaged) and assembles a single object describing the repository, the active working area, whether things are clean, and counts of staged, unstaged, and untracked changes. Find-CodeChange wraps this for the user.
 
 ## Internal Usage
 
@@ -40,12 +40,31 @@ Get-GECodeChange
 
 ## Source File
 
-`Private\Get-GECodeChange.ps1` (lines 1-33)
+`Private\Get-GECodeChange.ps1` (lines 1-52)
 
 ## Source
 
 ```powershell
 function Get-GECodeChange {
+    <#
+    .SYNOPSIS
+    Return a structured summary of the active workspace state.
+
+    .DESCRIPTION
+    Reads git status --short and git diff --stat (both staged and unstaged) and assembles a single object describing the repository, the active working area, whether things are clean, and counts of staged, unstaged, and untracked changes. Find-CodeChange wraps this for the user.
+
+    .PARAMETER Path
+    The folder to query. Defaults to the current location.
+
+    .EXAMPLE
+    $state = Get-GECodeChange
+
+    .NOTES
+    Internal. Read-only.
+
+    .LINK
+    Find-CodeChange
+    #>
     [CmdletBinding()]
     param(
         [string]$Path = (Get-Location).Path

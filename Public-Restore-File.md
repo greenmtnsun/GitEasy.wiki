@@ -2,13 +2,13 @@
 
 ## Summary
 
-Restores a specific file from Git without undoing unrelated work.
+Restore a single file to its last saved state without touching anything else.
 
 ## Description
 
-`Restore-File` is the targeted GitEasy restore command.
+Restore-File is the targeted GitEasy restore. When wired up, it will reset one file to its last saved version while leaving every other local change alone.
 
-Use it when one file should be reverted while other local changes should remain untouched.
+    Restore-File is part of the classic GitEasy public API but its V2 engine is not wired yet.
 
 ## When to Use
 
@@ -31,26 +31,18 @@ This command declares no parameters.
 ### Example 1
 
 ```powershell
-Restore-File -Path 'README.md'
+Restore-File -Path README.md
 ```
 
 ### Example 2
 
 ```powershell
-Restore-File -Path 'Public\Save-Work.ps1'
-```
-
-### Example 3
-
-```powershell
-Find-CodeChange; Restore-File -Path 'docs\wiki\Home.md'; Find-CodeChange
+Find-CodeChange; Restore-File -Path Public\Save-Work.ps1; Find-CodeChange
 ```
 
 ## Safety Notes
 
-- Restoring a file can discard local edits to that file.
-- Run `Find-CodeChange` before and after restoring.
-- Use `Save-Work` first if the file contains changes you might need later.
+When implemented, Restore-File will run a state check, will refuse to discard work without confirmation, and will report what was changed.
 
 ## Related Commands
 
@@ -60,17 +52,43 @@ Find-CodeChange; Restore-File -Path 'docs\wiki\Home.md'; Find-CodeChange
 
 ## Source File
 
-`Public\Restore-File.ps1`
+`Public\Restore-File.ps1` (lines 1-32)
 
 ## Source
 
 ```powershell
 function Restore-File {
+    <#
+    .SYNOPSIS
+    Restore a single file to its last saved state without touching anything else.
+
+    .DESCRIPTION
+    Restore-File is the targeted GitEasy restore. When wired up, it will reset one file to its last saved version while leaving every other local change alone.
+
+    Restore-File is part of the classic GitEasy public API but its V2 engine is not wired yet.
+
+    .EXAMPLE
+    Restore-File -Path README.md
+
+    .EXAMPLE
+    Find-CodeChange; Restore-File -Path Public\Save-Work.ps1; Find-CodeChange
+
+    .NOTES
+    When implemented, Restore-File will run a state check, will refuse to discard work without confirmation, and will report what was changed.
+
+    .LINK
+    Find-CodeChange
+
+    .LINK
+    Undo-Changes
+
+    .LINK
+    Save-Work
+    #>
     [CmdletBinding()]
     param()
     throw 'Restore-File exists as part of the classic GitEasy public API, but its V2 engine implementation is not wired yet.'
 }
-
 ```
 
 ## Related Pages
@@ -80,3 +98,6 @@ function Restore-File {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: 1cdaa067928371469bd1b1f08c99ef3d2bcc6d2758f000a78a63ff79dc8e1dd2 -->
+<!-- ge-module-version: 0.9.0 -->

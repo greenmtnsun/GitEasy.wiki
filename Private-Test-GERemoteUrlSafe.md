@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Test-GERemoteUrlSafe` is an internal GitEasy helper.
+Throw if a remote URL embeds credentials or is not HTTPS or SSH.
 
 ## Description
 
-Reports whether RemoteUrlSafe applies to the active repository.
+Rejects URLs of the form scheme://user@host/path (where credentials are pasted into the URL itself) and rejects any URL that is not HTTPS or SSH. Returns $true on success.
 
 ## Internal Usage
 
@@ -43,12 +43,34 @@ Test-GERemoteUrlSafe -RemoteUrl $RemoteUrl
 
 ## Source File
 
-`Private\Test-GERemoteUrlSafe.ps1` (lines 1-18)
+`Private\Test-GERemoteUrlSafe.ps1` (lines 1-40)
 
 ## Source
 
 ```powershell
 function Test-GERemoteUrlSafe {
+    <#
+    .SYNOPSIS
+    Throw if a remote URL embeds credentials or is not HTTPS or SSH.
+
+    .DESCRIPTION
+    Rejects URLs of the form scheme://user@host/path (where credentials are pasted into the URL itself) and rejects any URL that is not HTTPS or SSH. Returns $true on success.
+
+    .PARAMETER RemoteUrl
+    The URL to validate.
+
+    .EXAMPLE
+    Test-GERemoteUrlSafe -RemoteUrl 'https://github.com/example/repo.git'
+
+    .NOTES
+    Internal. Read-only validation.
+
+    .LINK
+    Set-Token
+
+    .LINK
+    Set-Ssh
+    #>
     [CmdletBinding()]
     param([Parameter(Mandatory)] [string]$RemoteUrl)
 

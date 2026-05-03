@@ -2,13 +2,11 @@
 
 ## Summary
 
-Shows the configured Git remotes for the current repository.
+Show where the active project folder is published.
 
 ## Description
 
-`Show-Remote` helps verify where the repository will fetch from and push to.
-
-Use it before publishing when you want to make sure the current folder is connected to the expected GitHub or GitLab remote.
+Show-Remote reports the published locations configured for the active project folder, including the kind of provider (GitHub, GitLab, or Other) and whether it is used for fetching, publishing, or both. Run it before publishing when you want to confirm the project folder is connected to the right place.
 
 ## When to Use
 
@@ -38,19 +36,12 @@ Show-Remote
 ### Example 2
 
 ```powershell
-Set-Location C:\Sysadmin\Scripts\GitEasyV2; Show-Remote
-```
-
-### Example 3
-
-```powershell
 Find-CodeChange; Show-Remote
 ```
 
 ## Safety Notes
 
-- Remote mismatch should be treated as a fail-fast condition before saving or pushing.
-- Check both fetch and push URLs if authentication behaves differently between read and write operations.
+Mismatched published locations should be treated as a stop-and-investigate signal before saving or publishing. If the listed URL is not what you expected, do not save until you understand why.
 
 ## Related Commands
 
@@ -60,12 +51,37 @@ Find-CodeChange; Show-Remote
 
 ## Source File
 
-`Public\Show-Remote.ps1`
+`Public\Show-Remote.ps1` (lines 1-44)
 
 ## Source
 
 ```powershell
 function Show-Remote {
+    <#
+    .SYNOPSIS
+    Show where the active project folder is published.
+
+    .DESCRIPTION
+    Show-Remote reports the published locations configured for the active project folder, including the kind of provider (GitHub, GitLab, or Other) and whether it is used for fetching, publishing, or both. Run it before publishing when you want to confirm the project folder is connected to the right place.
+
+    .EXAMPLE
+    Show-Remote
+
+    .EXAMPLE
+    Find-CodeChange; Show-Remote
+
+    .NOTES
+    Mismatched published locations should be treated as a stop-and-investigate signal before saving or publishing. If the listed URL is not what you expected, do not save until you understand why.
+
+    .LINK
+    Test-Login
+
+    .LINK
+    Save-Work
+
+    .LINK
+    Find-CodeChange
+    #>
     [CmdletBinding()]
     param()
 
@@ -84,7 +100,6 @@ function Show-Remote {
 
     return $remotes
 }
-
 ```
 
 ## Related Pages
@@ -94,3 +109,6 @@ function Show-Remote {
 - [[Private Helpers|Private-Helpers]]
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
+
+<!-- ge-source-sha256: 5930750c322ae080cb0a21c774e6e9cf209c652c1d234b434347f02e3f1600ca -->
+<!-- ge-module-version: 0.9.0 -->

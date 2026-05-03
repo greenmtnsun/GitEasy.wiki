@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Get-GEProviderName` is an internal GitEasy helper.
+Classify a remote URL as GitHub, GitLab, Unknown, or None.
 
 ## Description
 
-Returns ProviderName from the active repository.
+Pure pattern match on the URL. Used to surface a friendly provider name in Show-Remote and Test-Login output without exposing raw URLs.
 
 ## Internal Usage
 
@@ -44,12 +44,34 @@ Get-GEProviderName -RemoteUrl $remoteUrl
 
 ## Source File
 
-`Private\Get-GEProviderName.ps1` (lines 1-18)
+`Private\Get-GEProviderName.ps1` (lines 1-40)
 
 ## Source
 
 ```powershell
 function Get-GEProviderName {
+    <#
+    .SYNOPSIS
+    Classify a remote URL as GitHub, GitLab, Unknown, or None.
+
+    .DESCRIPTION
+    Pure pattern match on the URL. Used to surface a friendly provider name in Show-Remote and Test-Login output without exposing raw URLs.
+
+    .PARAMETER RemoteUrl
+    The URL to classify. Empty or null returns 'None'.
+
+    .EXAMPLE
+    Get-GEProviderName -RemoteUrl 'https://github.com/example/repo.git'
+
+    .NOTES
+    Internal. Pure transformation. No I/O.
+
+    .LINK
+    Show-Remote
+
+    .LINK
+    Test-Login
+    #>
     [CmdletBinding()]
     param([string]$RemoteUrl)
 

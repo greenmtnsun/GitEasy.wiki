@@ -2,11 +2,11 @@
 
 ## Summary
 
-`Get-GERemoteUrl` is an internal GitEasy helper.
+Return the URL of a published location, or $null if it is not configured.
 
 ## Description
 
-Returns RemoteUrl from the active repository.
+Wraps git remote get-url. Returns $null on missing remote rather than throwing so callers can branch cleanly.
 
 ## Internal Usage
 
@@ -51,12 +51,34 @@ Get-GERemoteUrl -RemoteName $RemoteName -Path $root
 
 ## Source File
 
-`Private\Get-GERemoteUrl.ps1` (lines 1-22)
+`Private\Get-GERemoteUrl.ps1` (lines 1-44)
 
 ## Source
 
 ```powershell
 function Get-GERemoteUrl {
+    <#
+    .SYNOPSIS
+    Return the URL of a published location, or $null if it is not configured.
+
+    .DESCRIPTION
+    Wraps git remote get-url. Returns $null on missing remote rather than throwing so callers can branch cleanly.
+
+    .PARAMETER RemoteName
+    The published location to query. Defaults to origin.
+
+    .PARAMETER Path
+    The folder to query. Defaults to the current location.
+
+    .EXAMPLE
+    $url = Get-GERemoteUrl -RemoteName origin
+
+    .NOTES
+    Internal. Read-only.
+
+    .LINK
+    Show-Remote
+    #>
     [CmdletBinding()]
     param(
         [string]$RemoteName = 'origin',
