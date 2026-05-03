@@ -13,10 +13,12 @@ Writes the header (time, command, repository, working area, PowerShell version, 
 Called by:
 
 Public commands:
+- `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Reset-Login` in `Public\Reset-Login.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
 - `Set-Ssh` in `Public\Set-Ssh.ps1`
 - `Set-Token` in `Public\Set-Token.ps1`
+- `Switch-Work` in `Public\Switch-Work.ps1`
 
 ## Parameters
 
@@ -33,6 +35,7 @@ Public commands:
 Real call sites in the current source tree:
 
 ```powershell
+Start-GELogSession -Command 'New-WorkBranch' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'Reset-Login' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'Save-Work' -Repository ([string]$repoRoot) -Branch $branch -LogPath $LogPath
 Start-GELogSession -Command 'Set-Ssh' -Repository ([string]$repoRoot) -LogPath $LogPath
@@ -46,10 +49,12 @@ Start-GELogSession -Command 'Set-Token' -Repository ([string]$repoRoot) -LogPath
 
 ## Related Public Commands
 
+- [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Reset-Login|Public-Reset-Login]]
 - [[Save-Work|Public-Save-Work]]
 - [[Set-Ssh|Public-Set-Ssh]]
 - [[Set-Token|Public-Set-Token]]
+- [[Switch-Work|Public-Switch-Work]]
 
 ## Source File
 

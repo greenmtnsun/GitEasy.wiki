@@ -14,10 +14,12 @@ Called by:
 
 Public commands:
 - `Get-VaultStatus` in `Public\Get-VaultStatus.ps1`
+- `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
 - `Set-Ssh` in `Public\Set-Ssh.ps1`
 - `Set-Token` in `Public\Set-Token.ps1`
 - `Set-Vault` in `Public\Set-Vault.ps1`
+- `Switch-Work` in `Public\Switch-Work.ps1`
 - `Test-Login` in `Public\Test-Login.ps1`
 
 Private helpers:
@@ -60,10 +62,12 @@ Invoke-GEGit -ArgumentList @('diff', '--cached', '--stat') -WorkingDirectory $ro
 ## Related Public Commands
 
 - [[Get-VaultStatus|Public-Get-VaultStatus]]
+- [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Save-Work|Public-Save-Work]]
 - [[Set-Ssh|Public-Set-Ssh]]
 - [[Set-Token|Public-Set-Token]]
 - [[Set-Vault|Public-Set-Vault]]
+- [[Switch-Work|Public-Switch-Work]]
 - [[Test-Login|Public-Test-Login]]
 
 ## Source File

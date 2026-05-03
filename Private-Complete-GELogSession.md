@@ -13,10 +13,12 @@ Closes the per-invocation log with a separator line, the outcome, and the finish
 Called by:
 
 Public commands:
+- `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Reset-Login` in `Public\Reset-Login.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
 - `Set-Ssh` in `Public\Set-Ssh.ps1`
 - `Set-Token` in `Public\Set-Token.ps1`
+- `Switch-Work` in `Public\Switch-Work.ps1`
 
 ## Parameters
 
@@ -34,9 +36,9 @@ Real call sites in the current source tree:
 ```powershell
 Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
 Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS'
-Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $msg -ErrorMessage $err.Exception.Message
+Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $finalMsg -ErrorMessage $innerMessage
 Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
-Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
+Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS'
 ```
 
 ## Safety Notes
@@ -46,10 +48,12 @@ Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipp
 
 ## Related Public Commands
 
+- [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Reset-Login|Public-Reset-Login]]
 - [[Save-Work|Public-Save-Work]]
 - [[Set-Ssh|Public-Set-Ssh]]
 - [[Set-Token|Public-Set-Token]]
+- [[Switch-Work|Public-Switch-Work]]
 
 ## Source File
 

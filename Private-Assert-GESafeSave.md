@@ -13,7 +13,9 @@ Assert-GESafeSave guards Save-Work against three failure modes: not being in a s
 Called by:
 
 Public commands:
+- `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
+- `Switch-Work` in `Public\Switch-Work.ps1`
 
 ## Parameters
 
@@ -28,6 +30,8 @@ Real call sites in the current source tree:
 
 ```powershell
 Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
+Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
+Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
 ```
 
 ## Safety Notes
@@ -37,7 +41,9 @@ Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
 
 ## Related Public Commands
 
+- [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Save-Work|Public-Save-Work]]
+- [[Switch-Work|Public-Switch-Work]]
 
 ## Source File
 
