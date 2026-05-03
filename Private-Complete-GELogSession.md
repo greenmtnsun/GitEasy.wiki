@@ -13,7 +13,10 @@ Finalizes a diagnostic log session and writes the outcome.
 Called by:
 
 Public commands:
+- `Reset-Login` in `Public\Reset-Login.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
+- `Set-Ssh` in `Public\Set-Ssh.ps1`
+- `Set-Token` in `Public\Set-Token.ps1`
 
 ## Parameters
 
@@ -30,9 +33,10 @@ Real call sites in the current source tree:
 
 ```powershell
 Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
-Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
 Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS'
-Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $finalMsg -ErrorMessage $innerMessage
+Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $msg -ErrorMessage $err.Exception.Message
+Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
+Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (WhatIf).'
 ```
 
 ## Safety Notes
@@ -42,7 +46,10 @@ Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $final
 
 ## Related Public Commands
 
+- [[Reset-Login|Public-Reset-Login]]
 - [[Save-Work|Public-Save-Work]]
+- [[Set-Ssh|Public-Set-Ssh]]
+- [[Set-Token|Public-Set-Token]]
 
 ## Source File
 

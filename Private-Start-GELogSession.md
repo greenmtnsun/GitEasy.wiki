@@ -13,7 +13,10 @@ Opens a diagnostic log session.
 Called by:
 
 Public commands:
+- `Reset-Login` in `Public\Reset-Login.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
+- `Set-Ssh` in `Public\Set-Ssh.ps1`
+- `Set-Token` in `Public\Set-Token.ps1`
 
 ## Parameters
 
@@ -30,7 +33,10 @@ Public commands:
 Real call sites in the current source tree:
 
 ```powershell
+Start-GELogSession -Command 'Reset-Login' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'Save-Work' -Repository ([string]$repoRoot) -Branch $branch -LogPath $LogPath
+Start-GELogSession -Command 'Set-Ssh' -Repository ([string]$repoRoot) -LogPath $LogPath
+Start-GELogSession -Command 'Set-Token' -Repository ([string]$repoRoot) -LogPath $LogPath
 ```
 
 ## Safety Notes
@@ -40,7 +46,10 @@ Start-GELogSession -Command 'Save-Work' -Repository ([string]$repoRoot) -Branch 
 
 ## Related Public Commands
 
+- [[Reset-Login|Public-Reset-Login]]
 - [[Save-Work|Public-Save-Work]]
+- [[Set-Ssh|Public-Set-Ssh]]
+- [[Set-Token|Public-Set-Token]]
 
 ## Source File
 

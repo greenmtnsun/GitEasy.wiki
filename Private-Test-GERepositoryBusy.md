@@ -10,16 +10,25 @@ Reports whether RepositoryBusy applies to the active repository.
 
 ## Internal Usage
 
-No other GitEasy code calls this helper directly. It may be called from tests or interactively only.
+Called by:
+
+Private helpers:
+- `Assert-GESafeSave` in `Private\Assert-GESafeSave.ps1`
+
 ## Parameters
 
 | Name | Type | Required |
 | --- | --- | --- |
 | `Path` | `String` | no |
+| `LogPath` | `String` | no |
 
 ## Internal Examples
 
-No live call sites in the current source tree.
+Real call sites in the current source tree:
+
+```powershell
+Test-GERepositoryBusy -Path $root -LogPath $LogPath
+```
 
 ## Safety Notes
 
@@ -32,35 +41,47 @@ No public command calls this helper directly. It is reached through other helper
 
 ## Source File
 
-`Private\Test-GERepositoryBusy.ps1` (lines 1-25)
+`Private\Test-GERepositoryBusy.ps1` (lines 1-37)
 
 ## Source
 
 ```powershell
 function Test-GERepositoryBusy {
     [CmdletBinding()]
-    param([string]$Path = (Get-Location).Path)
+    param(
+        [string]$Path = (Get-Location).Path,
+        [string]$LogPath = ''
+    )
+
     $root = Get-GERepoRoot -Path $Path
-    $gitDirResult = Invoke-GEGit -ArgumentList @('rev-parse', '--git-dir') -WorkingDirectory $root
+
+    $gitDirResult = Invoke-GEGit -ArgumentList @('rev-parse', '--git-dir') -WorkingDirectory $root -LogPath $LogPath
     $gitDir = $gitDirResult.Output | Select-Object -First 1
+
     if (-not [System.IO.Path]::IsPathRooted($gitDir)) {
         $gitDir = Join-Path $root $gitDir
     }
+
     $checks = @(
-        @{ Name = 'merge'; Path = 'MERGE_HEAD' }
-        @{ Name = 'cherry-pick'; Path = 'CHERRY_PICK_HEAD' }
-        @{ Name = 'revert'; Path = 'REVERT_HEAD' }
-        @{ Name = 'bisect'; Path = 'BISECT_START' }
-        @{ Name = 'rebase'; Path = 'rebase-merge' }
-        @{ Name = 'rebase'; Path = 'rebase-apply' }
+        @{ Name = 'merge';       Path = 'MERGE_HEAD' },
+        @{ Name = 'cherry-pick'; Path = 'CHERRY_PICK_HEAD' },
+        @{ Name = 'revert';      Path = 'REVERT_HEAD' },
+        @{ Name = 'bisect';      Path = 'BISECT_START' },
+        @{ Name = 'rebase';      Path = 'rebase-merge' },
+        @{ Name = 'rebase';      Path = 'rebase-apply' }
     )
+
     $found = @()
     foreach ($check in $checks) {
         if (Test-Path -LiteralPath (Join-Path $gitDir $check.Path)) {
             $found += $check.Name
         }
     }
-    [PSCustomObject]@{ IsBusy = ($found.Count -gt 0); Operations = @($found | Select-Object -Unique) }
+
+    [PSCustomObject]@{
+        IsBusy     = ($found.Count -gt 0)
+        Operations = @($found | Select-Object -Unique)
+    }
 }
 ```
 

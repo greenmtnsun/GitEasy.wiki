@@ -21,14 +21,13 @@ Public commands:
 - `Test-Login` in `Public\Test-Login.ps1`
 
 Private helpers:
+- `Assert-GESafeSave` in `Private\Assert-GESafeSave.ps1`
 - `Get-GEBranchName` in `Private\Get-GEBranchName.ps1`
 - `Get-GECodeChange` in `Private\Get-GECodeChange.ps1`
 - `Get-GEConflictFiles` in `Private\Get-GEConflictFiles.ps1`
 - `Get-GEHistory` in `Private\Get-GEHistory.ps1`
 - `Get-GERemoteSummary` in `Private\Get-GERemoteSummary.ps1`
 - `Get-GERemoteUrl` in `Private\Get-GERemoteUrl.ps1`
-- `Get-GEStatus` in `Private\Get-GEStatus.ps1`
-- `Get-GEUpstreamBranch` in `Private\Get-GEUpstreamBranch.ps1`
 - `Test-GERepositoryBusy` in `Private\Test-GERepositoryBusy.ps1`
 
 ## Parameters

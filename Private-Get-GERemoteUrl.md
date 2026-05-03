@@ -30,10 +30,10 @@ Public commands:
 Real call sites in the current source tree:
 
 ```powershell
-Get-GERemoteUrl -RemoteName $RemoteName -Path $root
-Get-GERemoteUrl -RemoteName $RemoteName -Path $root
-Get-GERemoteUrl -RemoteName $RemoteName -Path $root
-Get-GERemoteUrl -RemoteName $RemoteName -Path $root
+Get-GERemoteUrl -RemoteName $RemoteName -Path $repoRoot
+Get-GERemoteUrl -RemoteName $RemoteName -Path $repoRoot
+Get-GERemoteUrl -RemoteName $RemoteName -Path $repoRoot
+Get-GERemoteUrl -RemoteName $RemoteName -Path $repoRoot
 Get-GERemoteUrl -RemoteName $RemoteName -Path $root
 ```
 

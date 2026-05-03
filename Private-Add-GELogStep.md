@@ -12,6 +12,9 @@ Appends LogStep to an open diagnostic log.
 
 Called by:
 
+Public commands:
+- `Reset-Login` in `Public\Reset-Login.ps1`
+
 Private helpers:
 - `Invoke-GEGit` in `Private\Invoke-GEGit.ps1`
 
@@ -31,6 +34,7 @@ Real call sites in the current source tree:
 
 ```powershell
 Add-GELogStep -Path $LogPath -Step $stepText -ExitCode $exitCode -Output $logLines
+Add-GELogStep -Path $session.Path -Step "git credential reject (host=$hostName)" -ExitCode $credExit -Output @($credO...
 ```
 
 ## Safety Notes
@@ -40,7 +44,7 @@ Add-GELogStep -Path $LogPath -Step $stepText -ExitCode $exitCode -Output $logLin
 
 ## Related Public Commands
 
-No public command calls this helper directly. It is reached through other helpers.
+- [[Reset-Login|Public-Reset-Login]]
 
 ## Source File
 

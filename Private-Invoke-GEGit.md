@@ -21,7 +21,6 @@ Public commands:
 - `Test-Login` in `Public\Test-Login.ps1`
 
 Private helpers:
-- `Assert-GESafeSave` in `Private\Assert-GESafeSave.ps1`
 - `Get-GEBranchName` in `Private\Get-GEBranchName.ps1`
 - `Get-GECodeChange` in `Private\Get-GECodeChange.ps1`
 - `Get-GEConflictFiles` in `Private\Get-GEConflictFiles.ps1`
@@ -29,8 +28,6 @@ Private helpers:
 - `Get-GERemoteSummary` in `Private\Get-GERemoteSummary.ps1`
 - `Get-GERemoteUrl` in `Private\Get-GERemoteUrl.ps1`
 - `Get-GERepoRoot` in `Private\Get-GERepoRoot.ps1`
-- `Get-GEStatus` in `Private\Get-GEStatus.ps1`
-- `Get-GEUpstreamBranch` in `Private\Get-GEUpstreamBranch.ps1`
 - `Test-GERepositoryBusy` in `Private\Test-GERepositoryBusy.ps1`
 
 ## Parameters
@@ -47,11 +44,11 @@ Private helpers:
 Real call sites in the current source tree:
 
 ```powershell
-Invoke-GEGit -ArgumentList @('rev-parse', '--show-toplevel') -WorkingDirectory $Path -LogPath $LogPath
-Invoke-GEGit -ArgumentList @('rev-parse', '--git-dir') -WorkingDirectory $root -LogPath $LogPath -AllowFailure
-Invoke-GEGit -ArgumentList @('diff', '--name-only', '--diff-filter=U') -WorkingDirectory $root -LogPath $LogPath -All...
 Invoke-GEGit -ArgumentList @('branch', '--show-current') -WorkingDirectory $root -AllowFailure
 Invoke-GEGit -ArgumentList @('symbolic-ref', '--short', 'HEAD') -WorkingDirectory $root -AllowFailure
+Invoke-GEGit -ArgumentList @('status', '--short') -WorkingDirectory $root -AllowFailure
+Invoke-GEGit -ArgumentList @('diff', '--stat') -WorkingDirectory $root -AllowFailure
+Invoke-GEGit -ArgumentList @('diff', '--cached', '--stat') -WorkingDirectory $root -AllowFailure
 ```
 
 ## Safety Notes
