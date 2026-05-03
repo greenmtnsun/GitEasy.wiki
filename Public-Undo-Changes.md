@@ -201,4 +201,4 @@ function Undo-Changes {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: 24092a44895511ba9c912bbc444d6e6ee6e9a6907f5020156cd981c6cc68c347 -->
-<!-- ge-module-version: 0.10.0 -->
+<!-- ge-module-version: 1.0.0 -->

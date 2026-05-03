@@ -195,4 +195,4 @@ function Switch-Work {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: d1ff0ae9626b1d42be52d5d553f3c2967da75050a4190f2d7bf9ae47fd1c0d67 -->
-<!-- ge-module-version: 0.10.0 -->
+<!-- ge-module-version: 1.0.0 -->

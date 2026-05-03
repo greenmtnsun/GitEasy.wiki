@@ -178,4 +178,4 @@ function Set-Ssh {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: 8f009bd992fdf2b2189aee161d8186c1060dc54056aed0a2bbac5c7d9e26a429 -->
-<!-- ge-module-version: 0.10.0 -->
+<!-- ge-module-version: 1.0.0 -->

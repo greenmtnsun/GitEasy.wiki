@@ -121,4 +121,4 @@ function Set-Vault {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: 737ca5f78dd4af00037da0a6ac0daf5be225cee48278d27236123c0cccfed8d8 -->
-<!-- ge-module-version: 0.10.0 -->
+<!-- ge-module-version: 1.0.0 -->

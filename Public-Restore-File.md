@@ -188,4 +188,4 @@ function Restore-File {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: bf5a5e07488bcdfef53a7d6b2e2db4489c9e4371b1e2935a67e31d2ca6569433 -->
-<!-- ge-module-version: 0.10.0 -->
+<!-- ge-module-version: 1.0.0 -->

@@ -194,4 +194,4 @@ function New-WorkBranch {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: 19bfb64dd90e2f2ba64d9ad73fd1f2c751574eb0d7444e8650e804b0f55e0421 -->
-<!-- ge-module-version: 0.10.0 -->
+<!-- ge-module-version: 1.0.0 -->

@@ -254,4 +254,4 @@ function Clear-Junk {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: 16d15fa5e33d20c22b7370f9a13cc1f99310d86092b45f5161ed4059e6437329 -->
-<!-- ge-module-version: 0.10.0 -->
+<!-- ge-module-version: 1.0.0 -->
