@@ -2,21 +2,45 @@
 
 ## Summary
 
-Source file: `Private\Get-GERemoteSummary.ps1`
+`Get-GERemoteSummary` is an internal GitEasy helper.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Private |
-| Source file | `Private\Get-GERemoteSummary.ps1` |
-| File name | `Get-GERemoteSummary.ps1` |
+Returns RemoteSummary from the active repository.
 
-## Functions
+## Internal Usage
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Get-GERemoteSummary | 1 | 34 | Path |
+Called by:
+
+Public commands:
+- `Show-Remote` in `Public\Show-Remote.ps1`
+
+## Parameters
+
+| Name | Type | Required |
+| --- | --- | --- |
+| `Path` | `String` | no |
+
+## Internal Examples
+
+Real call sites in the current source tree:
+
+```powershell
+Get-GERemoteSummary
+```
+
+## Safety Notes
+
+- Read-only.
+- Does not modify the repository.
+
+## Related Public Commands
+
+- [[Show-Remote|Public-Show-Remote]]
+
+## Source File
+
+`Private\Get-GERemoteSummary.ps1` (lines 1-34)
 
 ## Source
 
@@ -55,12 +79,11 @@ function Get-GERemoteSummary {
         }
     }
 }
-
 ```
 
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]

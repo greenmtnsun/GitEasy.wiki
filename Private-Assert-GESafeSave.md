@@ -2,54 +2,122 @@
 
 ## Summary
 
-Source file: `Private\Assert-GESafeSave.ps1`
+`Assert-GESafeSave` is an internal GitEasy helper.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Private |
-| Source file | `Private\Assert-GESafeSave.ps1` |
-| File name | `Assert-GESafeSave.ps1` |
+Throws if the safe-save precondition for SafeSave is not met.
 
-## Functions
+## Internal Usage
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Assert-GESafeSave | 1 | 23 |  |
+Called by:
+
+Public commands:
+- `Save-Work` in `Public\Save-Work.ps1`
+
+## Parameters
+
+| Name | Type | Required |
+| --- | --- | --- |
+| `Path` | `String` | no |
+| `LogPath` | `String` | no |
+
+## Internal Examples
+
+Real call sites in the current source tree:
+
+```powershell
+Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
+```
+
+## Safety Notes
+
+- Throws a plain-English message when the precondition is not met.
+- Does not modify the repository.
+
+## Related Public Commands
+
+- [[Save-Work|Public-Save-Work]]
+
+## Source File
+
+`Private\Assert-GESafeSave.ps1` (lines 1-67)
 
 ## Source
 
 ```powershell
 function Assert-GESafeSave {
     [CmdletBinding()]
-    param()
+    param(
+        [string]$Path = (Get-Location).Path,
 
-    $RepositoryRoot = git rev-parse --show-toplevel 2>$null
+        [string]$LogPath = ''
+    )
 
-    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($RepositoryRoot)) {
-        throw 'Not currently inside a Git repository.'
+    try {
+        $rootResult = Invoke-GEGit -ArgumentList @('rev-parse', '--show-toplevel') -WorkingDirectory $Path -LogPath $LogPath
+    }
+    catch {
+        throw 'This folder is not inside a saveable workspace. Move into your project folder first.'
     }
 
-    $UnmergedFiles = @(git diff --name-only --diff-filter=U 2>$null)
+    $root = $rootResult.Output | Select-Object -First 1
 
-    if ($LASTEXITCODE -ne 0) {
-        throw 'Unable to check for unresolved merge conflicts.'
+    if ([string]::IsNullOrWhiteSpace($root)) {
+        throw 'This folder is not inside a saveable workspace. Move into your project folder first.'
     }
 
-    if ($UnmergedFiles.Count -gt 0) {
-        $Message = 'Unresolved merge conflicts found. Fix these files before Save-Work: ' + ($UnmergedFiles -join ', ')
-        throw $Message
+    $gitDirResult = Invoke-GEGit -ArgumentList @('rev-parse', '--git-dir') -WorkingDirectory $root -LogPath $LogPath -AllowFailure
+
+    if ($gitDirResult.ExitCode -eq 0) {
+        $gitDir = $gitDirResult.Output | Select-Object -First 1
+
+        if (-not [System.IO.Path]::IsPathRooted($gitDir)) {
+            $gitDir = Join-Path $root $gitDir
+        }
+
+        $busyChecks = @(
+            @{ Name = 'merge';       File = 'MERGE_HEAD' },
+            @{ Name = 'cherry-pick'; File = 'CHERRY_PICK_HEAD' },
+            @{ Name = 'revert';      File = 'REVERT_HEAD' },
+            @{ Name = 'bisect';      File = 'BISECT_START' },
+            @{ Name = 'rebase';      File = 'rebase-merge' },
+            @{ Name = 'rebase';      File = 'rebase-apply' }
+        )
+
+        $foundOps = @()
+        foreach ($check in $busyChecks) {
+            if (Test-Path -LiteralPath (Join-Path $gitDir $check.File)) {
+                $foundOps += $check.Name
+            }
+        }
+
+        if ($foundOps.Count -gt 0) {
+            $opList = (@($foundOps | Select-Object -Unique) -join ', ')
+            throw "Cannot save right now. A $opList is in progress. Finish or cancel that first."
+        }
+    }
+
+    $conflictResult = Invoke-GEGit -ArgumentList @('diff', '--name-only', '--diff-filter=U') -WorkingDirectory $root -LogPath $LogPath -AllowFailure
+
+    if ($conflictResult.ExitCode -ne 0) {
+        throw 'Could not check the workspace for conflicts.'
+    }
+
+    $conflicts = @($conflictResult.Output | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+
+    if ($conflicts.Count -gt 0) {
+        $list = ($conflicts -join ', ')
+        throw "Cannot save while there are unfinished conflicts. Resolve these files first: $list"
     }
 
     return $true
 }
-
 ```
 
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]

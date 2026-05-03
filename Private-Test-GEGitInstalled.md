@@ -2,21 +2,50 @@
 
 ## Summary
 
-Source file: `Private\Test-GEGitInstalled.ps1`
+`Test-GEGitInstalled` is an internal GitEasy helper.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Private |
-| Source file | `Private\Test-GEGitInstalled.ps1` |
-| File name | `Test-GEGitInstalled.ps1` |
+Reports whether GitInstalled applies to the active repository.
 
-## Functions
+## Internal Usage
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Test-GEGitInstalled | 1 | 8 |  |
+Called by:
+
+Public commands:
+- `Get-VaultStatus` in `Public\Get-VaultStatus.ps1`
+- `Set-Vault` in `Public\Set-Vault.ps1`
+
+Private helpers:
+- `Get-GERepoRoot` in `Private\Get-GERepoRoot.ps1`
+
+## Parameters
+
+This helper declares no parameters.
+
+## Internal Examples
+
+Real call sites in the current source tree:
+
+```powershell
+Test-GEGitInstalled
+Test-GEGitInstalled
+Test-GEGitInstalled
+```
+
+## Safety Notes
+
+- Read-only check.
+- Returns a boolean or structured object; does not modify the repository.
+
+## Related Public Commands
+
+- [[Get-VaultStatus|Public-Get-VaultStatus]]
+- [[Set-Vault|Public-Set-Vault]]
+
+## Source File
+
+`Private\Test-GEGitInstalled.ps1` (lines 1-8)
 
 ## Source
 
@@ -29,12 +58,11 @@ function Test-GEGitInstalled {
     }
     $true
 }
-
 ```
 
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]

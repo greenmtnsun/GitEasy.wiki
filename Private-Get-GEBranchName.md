@@ -2,21 +2,49 @@
 
 ## Summary
 
-Source file: `Private\Get-GEBranchName.ps1`
+`Get-GEBranchName` is an internal GitEasy helper.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Private |
-| Source file | `Private\Get-GEBranchName.ps1` |
-| File name | `Get-GEBranchName.ps1` |
+Returns BranchName from the active repository.
 
-## Functions
+## Internal Usage
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Get-GEBranchName | 1 | 15 | Path |
+Called by:
+
+Public commands:
+- `Test-Login` in `Public\Test-Login.ps1`
+
+Private helpers:
+- `Get-GECodeChange` in `Private\Get-GECodeChange.ps1`
+
+## Parameters
+
+| Name | Type | Required |
+| --- | --- | --- |
+| `Path` | `String` | no |
+
+## Internal Examples
+
+Real call sites in the current source tree:
+
+```powershell
+Get-GEBranchName -Path $root
+Get-GEBranchName -Path $root
+```
+
+## Safety Notes
+
+- Read-only.
+- Does not modify the repository.
+
+## Related Public Commands
+
+- [[Test-Login|Public-Test-Login]]
+
+## Source File
+
+`Private\Get-GEBranchName.ps1` (lines 1-15)
 
 ## Source
 
@@ -36,12 +64,11 @@ function Get-GEBranchName {
     }
     $branch
 }
-
 ```
 
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]

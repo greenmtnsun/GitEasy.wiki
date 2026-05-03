@@ -2,21 +2,46 @@
 
 ## Summary
 
-Source file: `Private\Get-GEHistory.ps1`
+`Get-GEHistory` is an internal GitEasy helper.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Private |
-| Source file | `Private\Get-GEHistory.ps1` |
-| File name | `Get-GEHistory.ps1` |
+Returns History from the active repository.
 
-## Functions
+## Internal Usage
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Get-GEHistory | 1 | 34 | Count, Path |
+Called by:
+
+Public commands:
+- `Show-History` in `Public\Show-History.ps1`
+
+## Parameters
+
+| Name | Type | Required |
+| --- | --- | --- |
+| `Count` | `Int32` | no |
+| `Path` | `String` | no |
+
+## Internal Examples
+
+Real call sites in the current source tree:
+
+```powershell
+Get-GEHistory -Count $Count
+```
+
+## Safety Notes
+
+- Read-only.
+- Does not modify the repository.
+
+## Related Public Commands
+
+- [[Show-History|Public-Show-History]]
+
+## Source File
+
+`Private\Get-GEHistory.ps1` (lines 1-34)
 
 ## Source
 
@@ -55,12 +80,11 @@ function Get-GEHistory {
         }
     }
 }
-
 ```
 
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]

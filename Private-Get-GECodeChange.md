@@ -2,21 +2,45 @@
 
 ## Summary
 
-Source file: `Private\Get-GECodeChange.ps1`
+`Get-GECodeChange` is an internal GitEasy helper.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Private |
-| Source file | `Private\Get-GECodeChange.ps1` |
-| File name | `Get-GECodeChange.ps1` |
+Returns CodeChange from the active repository.
 
-## Functions
+## Internal Usage
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Get-GECodeChange | 1 | 33 | Path |
+Called by:
+
+Public commands:
+- `Find-CodeChange` in `Public\Find-CodeChange.ps1`
+
+## Parameters
+
+| Name | Type | Required |
+| --- | --- | --- |
+| `Path` | `String` | no |
+
+## Internal Examples
+
+Real call sites in the current source tree:
+
+```powershell
+Get-GECodeChange
+```
+
+## Safety Notes
+
+- Read-only.
+- Does not modify the repository.
+
+## Related Public Commands
+
+- [[Find-CodeChange|Public-Find-CodeChange]]
+
+## Source File
+
+`Private\Get-GECodeChange.ps1` (lines 1-33)
 
 ## Source
 
@@ -54,12 +78,11 @@ function Get-GECodeChange {
         StagedDiffStat = $stagedDiffLines
     }
 }
-
 ```
 
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]

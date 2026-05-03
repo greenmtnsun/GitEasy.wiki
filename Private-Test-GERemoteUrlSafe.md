@@ -2,21 +2,48 @@
 
 ## Summary
 
-Source file: `Private\Test-GERemoteUrlSafe.ps1`
+`Test-GERemoteUrlSafe` is an internal GitEasy helper.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Private |
-| Source file | `Private\Test-GERemoteUrlSafe.ps1` |
-| File name | `Test-GERemoteUrlSafe.ps1` |
+Reports whether RemoteUrlSafe applies to the active repository.
 
-## Functions
+## Internal Usage
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Test-GERemoteUrlSafe | 1 | 18 | RemoteUrl |
+Called by:
+
+Public commands:
+- `Set-Ssh` in `Public\Set-Ssh.ps1`
+- `Set-Token` in `Public\Set-Token.ps1`
+
+## Parameters
+
+| Name | Type | Required |
+| --- | --- | --- |
+| `RemoteUrl` | `String` | yes |
+
+## Internal Examples
+
+Real call sites in the current source tree:
+
+```powershell
+Test-GERemoteUrlSafe -RemoteUrl $RemoteUrl
+Test-GERemoteUrlSafe -RemoteUrl $RemoteUrl
+```
+
+## Safety Notes
+
+- Read-only check.
+- Returns a boolean or structured object; does not modify the repository.
+
+## Related Public Commands
+
+- [[Set-Ssh|Public-Set-Ssh]]
+- [[Set-Token|Public-Set-Token]]
+
+## Source File
+
+`Private\Test-GERemoteUrlSafe.ps1` (lines 1-18)
 
 ## Source
 
@@ -39,12 +66,11 @@ function Test-GERemoteUrlSafe {
 
     return $true
 }
-
 ```
 
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]

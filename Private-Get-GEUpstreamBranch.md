@@ -2,21 +2,37 @@
 
 ## Summary
 
-Source file: `Private\Get-GEUpstreamBranch.ps1`
+`Get-GEUpstreamBranch` is an internal GitEasy helper.
 
-## Classification
+## Description
 
-| Field | Value |
-| --- | --- |
-| Area | Private |
-| Source file | `Private\Get-GEUpstreamBranch.ps1` |
-| File name | `Get-GEUpstreamBranch.ps1` |
+Returns UpstreamBranch from the active repository.
 
-## Functions
+## Internal Usage
 
-| Function | Start Line | End Line | Parameters |
-| --- | ---: | ---: | --- |
-| Get-GEUpstreamBranch | 1 | 8 | Path |
+No other GitEasy code calls this helper directly. It may be called from tests or interactively only.
+## Parameters
+
+| Name | Type | Required |
+| --- | --- | --- |
+| `Path` | `String` | no |
+
+## Internal Examples
+
+No live call sites in the current source tree.
+
+## Safety Notes
+
+- Read-only.
+- Does not modify the repository.
+
+## Related Public Commands
+
+No public command calls this helper directly. It is reached through other helpers.
+
+## Source File
+
+`Private\Get-GEUpstreamBranch.ps1` (lines 1-8)
 
 ## Source
 
@@ -29,12 +45,11 @@ function Get-GEUpstreamBranch {
     if ($r.ExitCode -ne 0) { return $null }
     $r.Output | Select-Object -First 1
 }
-
 ```
 
 ## Related Pages
 
 - [[Home]]
-- [[Public-Commands]]
-- [[Private-Helpers]]
-- [[Generated-Page-Index]]
+- [[Public Commands|Public-Commands]]
+- [[Private Helpers|Private-Helpers]]
+- [[Architecture]]
