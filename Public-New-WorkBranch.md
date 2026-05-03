@@ -193,5 +193,5 @@ function New-WorkBranch {
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
-<!-- ge-source-sha256: 19bfb64dd90e2f2ba64d9ad73fd1f2c751574eb0d7444e8650e804b0f55e0421 -->
-<!-- ge-module-version: 1.0.0 -->
+<!-- ge-source-sha256: 679449d4c9f5b7d15d84b15d13456f3e4a37e64eacd6755df0e926e79bdccf19 -->
+<!-- ge-module-version: 1.1.0 -->

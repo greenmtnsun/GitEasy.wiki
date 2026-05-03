@@ -171,5 +171,5 @@ function Set-Token {
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
-<!-- ge-source-sha256: 0fd36467def45bd36f094fef329cadd6ff56ddda948168d4a13130198af6e757 -->
-<!-- ge-module-version: 1.0.0 -->
+<!-- ge-source-sha256: b53fbf691ec8aae6a01b656753a2d5740bb26b6caf4ef00756716efe2bba36dc -->
+<!-- ge-module-version: 1.1.0 -->

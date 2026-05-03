@@ -14,8 +14,10 @@ Called by:
 
 Public commands:
 - `Reset-Login` in `Public\Reset-Login.ps1`
+- `Search-History` in `Public\Search-History.ps1`
 - `Set-Ssh` in `Public\Set-Ssh.ps1`
 - `Set-Token` in `Public\Set-Token.ps1`
+- `Set-Vault` in `Public\Set-Vault.ps1`
 - `Show-History` in `Public\Show-History.ps1`
 - `Show-Remote` in `Public\Show-Remote.ps1`
 - `Test-Login` in `Public\Test-Login.ps1`
@@ -56,8 +58,10 @@ Get-GERepoRoot -Path $Path
 ## Related Public Commands
 
 - [[Reset-Login|Public-Reset-Login]]
+- [[Search-History|Public-Search-History]]
 - [[Set-Ssh|Public-Set-Ssh]]
 - [[Set-Token|Public-Set-Token]]
+- [[Set-Vault|Public-Set-Vault]]
 - [[Show-History|Public-Show-History]]
 - [[Show-Remote|Public-Show-Remote]]
 - [[Test-Login|Public-Test-Login]]

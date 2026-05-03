@@ -187,5 +187,5 @@ function Restore-File {
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
-<!-- ge-source-sha256: bf5a5e07488bcdfef53a7d6b2e2db4489c9e4371b1e2935a67e31d2ca6569433 -->
-<!-- ge-module-version: 1.0.0 -->
+<!-- ge-source-sha256: bc5386b937abd575a018c2acc73f89312dc3d1a6d605eb9a1c05f09a8409b5cc -->
+<!-- ge-module-version: 1.1.0 -->

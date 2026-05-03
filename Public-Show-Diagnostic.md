@@ -183,5 +183,5 @@ function Show-Diagnostic {
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
-<!-- ge-source-sha256: 8a8b7fe307a8acf53bbff41000f480472b417ec7a2afbeb1ba37b3f743a03675 -->
-<!-- ge-module-version: 1.0.0 -->
+<!-- ge-source-sha256: b97d2106bfad3704cfad3e50252103e207de952cf08bf722a67c80d8d3e12771 -->
+<!-- ge-module-version: 1.1.0 -->

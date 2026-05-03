@@ -102,4 +102,4 @@ function Find-CodeChange {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: b74002e37241322bd74562dd78f2830cc5a34e2466b1e8f4a0beab2762e19365 -->
-<!-- ge-module-version: 1.0.0 -->
+<!-- ge-module-version: 1.1.0 -->

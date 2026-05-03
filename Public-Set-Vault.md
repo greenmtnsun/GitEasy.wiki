@@ -2,11 +2,13 @@
 
 ## Summary
 
-Choose where saved logins are stored.
+Choose where saved logins are stored, and optionally write a starter ignore list.
 
 ## Description
 
 Set-Vault tells the system which credential storage to use for saved logins. The default (manager) is appropriate for most modern Windows installs. Use this when first setting up GitEasy on a new machine, or when moving between credential storage backends.
+
+    With -WriteIgnoreList, Set-Vault also writes a starter .gitignore file in the active project folder, populated with patterns common to PowerShell, .NET, and SQL/SSIS projects (build artifacts, IDE leftovers, log files, secret files, etc.). Existing .gitignore content is preserved; the starter patterns are appended only if missing.
 
 ## When to Use
 
@@ -18,7 +20,7 @@ Set-Vault tells the system which credential storage to use for saved logins. The
 ## Syntax
 
 ```powershell
-Set-Vault [-Helper <String>] [-WhatIf] [-Confirm]
+Set-Vault [-Helper <String>] [-WriteIgnoreList] [-WhatIf] [-Confirm]
 ```
 
 ## Parameters
@@ -26,6 +28,7 @@ Set-Vault [-Helper <String>] [-WhatIf] [-Confirm]
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | `Helper` | `String` | no | The credential storage name. One of: manager, manager-core, wincred, cache. |
+| `WriteIgnoreList` | `SwitchParameter` | no | Also write a starter .gitignore in the active project folder. Adds common junk patterns; preserves anything already in the file. |
 
 ## Examples
 
@@ -41,11 +44,18 @@ Set-Vault
 Set-Vault -Helper wincred
 ```
 
+### Example 3
+
+```powershell
+Set-Vault -Helper manager -WriteIgnoreList
+```
+
 ## Safety Notes
 
 Safety:
     - Never store secrets in plain-text files. Pick a storage backend that the operating system protects.
     - Use Get-VaultStatus to confirm the choice without exposing any secret values.
+    - -WriteIgnoreList never overwrites your existing patterns; it only appends what is missing.
 
 ## Related Commands
 
@@ -55,7 +65,7 @@ Safety:
 
 ## Source File
 
-`Public\Set-Vault.ps1` (lines 1-50)
+`Public\Set-Vault.ps1` (lines 1-128)
 
 ## Source
 
@@ -63,13 +73,18 @@ Safety:
 function Set-Vault {
     <#
     .SYNOPSIS
-    Choose where saved logins are stored.
+    Choose where saved logins are stored, and optionally write a starter ignore list.
 
     .DESCRIPTION
     Set-Vault tells the system which credential storage to use for saved logins. The default (manager) is appropriate for most modern Windows installs. Use this when first setting up GitEasy on a new machine, or when moving between credential storage backends.
 
+    With -WriteIgnoreList, Set-Vault also writes a starter .gitignore file in the active project folder, populated with patterns common to PowerShell, .NET, and SQL/SSIS projects (build artifacts, IDE leftovers, log files, secret files, etc.). Existing .gitignore content is preserved; the starter patterns are appended only if missing.
+
     .PARAMETER Helper
     The credential storage name. One of: manager, manager-core, wincred, cache.
+
+    .PARAMETER WriteIgnoreList
+    Also write a starter .gitignore in the active project folder. Adds common junk patterns; preserves anything already in the file.
 
     .EXAMPLE
     Set-Vault
@@ -77,10 +92,14 @@ function Set-Vault {
     .EXAMPLE
     Set-Vault -Helper wincred
 
+    .EXAMPLE
+    Set-Vault -Helper manager -WriteIgnoreList
+
     .NOTES
     Safety:
     - Never store secrets in plain-text files. Pick a storage backend that the operating system protects.
     - Use Get-VaultStatus to confirm the choice without exposing any secret values.
+    - -WriteIgnoreList never overwrites your existing patterns; it only appends what is missing.
 
     .LINK
     Get-VaultStatus
@@ -94,7 +113,9 @@ function Set-Vault {
     [CmdletBinding(SupportsShouldProcess)]
     param(
         [ValidateSet('manager', 'manager-core', 'wincred', 'cache')]
-        [string]$Helper = 'manager'
+        [string]$Helper = 'manager',
+
+        [switch]$WriteIgnoreList
     )
 
     Test-GEGitInstalled | Out-Null
@@ -105,9 +126,76 @@ function Set-Vault {
 
     Invoke-GEGit -ArgumentList @('config', '--global', 'credential.helper', $Helper) | Out-Null
 
+    $ignoreInfo = $null
+
+    if ($WriteIgnoreList) {
+        $repoRoot = $null
+        try {
+            $repoRoot = Get-GERepoRoot
+        }
+        catch {
+            $repoRoot = $null
+        }
+
+        if ($repoRoot) {
+            $starterPatterns = @(
+                '# Added by Set-Vault -WriteIgnoreList',
+                '*.user',
+                '*.suo',
+                '*.tmp',
+                '*.log',
+                '*.bak',
+                'bin/',
+                'obj/',
+                'TestResults/',
+                '.vs/',
+                '.idea/',
+                '.vscode/',
+                '*.pfx',
+                'secrets.json',
+                '*.rdl.data'
+            )
+
+            $ignorePath = Join-Path $repoRoot '.gitignore'
+            $existing = @()
+
+            if (Test-Path -LiteralPath $ignorePath -PathType Leaf) {
+                $existing = @(Get-Content -LiteralPath $ignorePath)
+            }
+
+            $missing = @()
+            foreach ($pattern in $starterPatterns) {
+                if (-not ($existing -contains $pattern)) {
+                    $missing += $pattern
+                }
+            }
+
+            if ($missing.Count -gt 0) {
+                $appendBody = ''
+                if ($existing.Count -gt 0) {
+                    $appendBody = ($existing -join "`r`n")
+                    if (-not $appendBody.EndsWith("`r`n")) {
+                        $appendBody += "`r`n"
+                    }
+                    $appendBody += "`r`n"
+                }
+                $appendBody += ($missing -join "`r`n") + "`r`n"
+
+                [System.IO.File]::WriteAllText($ignorePath, $appendBody, [System.Text.UTF8Encoding]::new($false))
+            }
+
+            $ignoreInfo = [PSCustomObject]@{
+                Path    = $ignorePath
+                Added   = $missing.Count
+                Skipped = $starterPatterns.Count - $missing.Count
+            }
+        }
+    }
+
     [PSCustomObject]@{
         CredentialHelper = $Helper
-        Message          = "Git credential helper set to $Helper."
+        IgnoreList       = $ignoreInfo
+        Message          = "Credential storage set to $Helper."
     }
 }
 ```
@@ -120,5 +208,5 @@ function Set-Vault {
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
-<!-- ge-source-sha256: 737ca5f78dd4af00037da0a6ac0daf5be225cee48278d27236123c0cccfed8d8 -->
-<!-- ge-module-version: 1.0.0 -->
+<!-- ge-source-sha256: ce255113a1438690bf2ac660d626b5069d716c3e5560ff81047747163d35d1dd -->
+<!-- ge-module-version: 1.1.0 -->
