@@ -105,4 +105,4 @@ function Get-VaultStatus {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: c0523f12d62291d11d24fa5afa0e162054db290d52370c79f51a09457b6b4cff -->
-<!-- ge-module-version: 1.1.0 -->
+<!-- ge-module-version: 1.3.0 -->

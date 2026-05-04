@@ -209,4 +209,4 @@ function Set-Vault {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: 86b052ee08012f91aabe9b2579bf16f8b516542ffb39ce9f197d2f084c9a2214 -->
-<!-- ge-module-version: 1.1.0 -->
+<!-- ge-module-version: 1.3.0 -->

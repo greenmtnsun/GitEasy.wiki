@@ -14,6 +14,7 @@ Called by:
 
 Public commands:
 - `Clear-Junk` in `Public\Clear-Junk.ps1`
+- `New-Release` in `Public\New-Release.ps1`
 - `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Restore-File` in `Public\Restore-File.ps1`
 - `Save-Work` in `Public\Save-Work.ps1`
@@ -47,6 +48,7 @@ Assert-GESafeSave -Path ([string]$repoRoot) -LogPath $session.Path
 ## Related Public Commands
 
 - [[Clear-Junk|Public-Clear-Junk]]
+- [[New-Release|Public-New-Release]]
 - [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Restore-File|Public-Restore-File]]
 - [[Save-Work|Public-Save-Work]]

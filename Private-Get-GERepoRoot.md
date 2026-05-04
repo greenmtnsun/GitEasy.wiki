@@ -19,6 +19,7 @@ Public commands:
 - `Set-Token` in `Public\Set-Token.ps1`
 - `Set-Vault` in `Public\Set-Vault.ps1`
 - `Show-History` in `Public\Show-History.ps1`
+- `Show-Releases` in `Public\Show-Releases.ps1`
 - `Show-Remote` in `Public\Show-Remote.ps1`
 - `Test-Login` in `Public\Test-Login.ps1`
 
@@ -63,6 +64,7 @@ Get-GERepoRoot -Path $Path
 - [[Set-Token|Public-Set-Token]]
 - [[Set-Vault|Public-Set-Vault]]
 - [[Show-History|Public-Show-History]]
+- [[Show-Releases|Public-Show-Releases]]
 - [[Show-Remote|Public-Show-Remote]]
 - [[Test-Login|Public-Test-Login]]
 

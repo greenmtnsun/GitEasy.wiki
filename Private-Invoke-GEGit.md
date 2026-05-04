@@ -15,6 +15,7 @@ Called by:
 Public commands:
 - `Clear-Junk` in `Public\Clear-Junk.ps1`
 - `Get-VaultStatus` in `Public\Get-VaultStatus.ps1`
+- `New-Release` in `Public\New-Release.ps1`
 - `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Reset-Login` in `Public\Reset-Login.ps1`
 - `Restore-File` in `Public\Restore-File.ps1`
@@ -24,6 +25,7 @@ Public commands:
 - `Set-Token` in `Public\Set-Token.ps1`
 - `Set-Vault` in `Public\Set-Vault.ps1`
 - `Show-History` in `Public\Show-History.ps1`
+- `Show-Releases` in `Public\Show-Releases.ps1`
 - `Switch-Work` in `Public\Switch-Work.ps1`
 - `Test-Login` in `Public\Test-Login.ps1`
 - `Undo-Changes` in `Public\Undo-Changes.ps1`
@@ -69,6 +71,7 @@ Invoke-GEGit -ArgumentList @('diff', '--cached', '--stat') -WorkingDirectory $ro
 
 - [[Clear-Junk|Public-Clear-Junk]]
 - [[Get-VaultStatus|Public-Get-VaultStatus]]
+- [[New-Release|Public-New-Release]]
 - [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Reset-Login|Public-Reset-Login]]
 - [[Restore-File|Public-Restore-File]]
@@ -78,6 +81,7 @@ Invoke-GEGit -ArgumentList @('diff', '--cached', '--stat') -WorkingDirectory $ro
 - [[Set-Token|Public-Set-Token]]
 - [[Set-Vault|Public-Set-Vault]]
 - [[Show-History|Public-Show-History]]
+- [[Show-Releases|Public-Show-Releases]]
 - [[Switch-Work|Public-Switch-Work]]
 - [[Test-Login|Public-Test-Login]]
 - [[Undo-Changes|Public-Undo-Changes]]

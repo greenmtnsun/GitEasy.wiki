@@ -61,7 +61,7 @@ Safety:
 
 ## Source File
 
-`Public\Undo-Changes.ps1` (lines 1-124)
+`Public\Undo-Changes.ps1` (lines 1-130)
 
 ## Source
 
@@ -154,9 +154,15 @@ function Undo-Changes {
             return $result
         }
 
+        $hasExplicitOptIn = $Force -or $PSBoundParameters.ContainsKey('Confirm') -or $PSBoundParameters.ContainsKey('WhatIf')
+        if (-not $hasExplicitOptIn) {
+            throw "Refusing to discard unsaved changes without confirmation. Re-run with -Force to skip the prompt, pass -Confirm to be prompted explicitly, use -WhatIf to preview, or use Save-Work -NoPush first to keep a recoverable checkpoint."
+        }
+
         if (-not $Force) {
             if (-not $PSCmdlet.ShouldProcess($repoRoot, "Discard $($statusLines.Count) unsaved change(s) - this cannot be reversed")) {
-                throw "Refusing to discard unsaved changes without confirmation. Re-run with -Force, or use Save-Work -NoPush first to keep a recoverable checkpoint."
+                Complete-GELogSession -Path $session.Path -Outcome 'SUCCESS' -UserMessage 'Skipped (Confirm declined or WhatIf).'
+                return
             }
         }
 
@@ -200,5 +206,5 @@ function Undo-Changes {
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
-<!-- ge-source-sha256: 9f100d5add24fb7bc287e99d471e485650948bcf679158004dbbe6215a5499e8 -->
-<!-- ge-module-version: 1.1.0 -->
+<!-- ge-source-sha256: 5ec8c8a3e1a4943c34a9791677a3c16a151e5a3e312301e05d6ae71bcf7cb0fe -->
+<!-- ge-module-version: 1.3.0 -->

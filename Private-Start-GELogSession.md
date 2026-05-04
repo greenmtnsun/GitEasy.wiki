@@ -14,6 +14,7 @@ Called by:
 
 Public commands:
 - `Clear-Junk` in `Public\Clear-Junk.ps1`
+- `New-Release` in `Public\New-Release.ps1`
 - `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Reset-Login` in `Public\Reset-Login.ps1`
 - `Restore-File` in `Public\Restore-File.ps1`
@@ -39,10 +40,10 @@ Real call sites in the current source tree:
 
 ```powershell
 Start-GELogSession -Command 'Clear-Junk' -Repository ([string]$repoRoot) -LogPath $LogPath
+Start-GELogSession -Command 'New-Release' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'New-WorkBranch' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'Reset-Login' -Repository ([string]$repoRoot) -LogPath $LogPath
 Start-GELogSession -Command 'Restore-File' -Repository ([string]$repoRoot) -LogPath $LogPath
-Start-GELogSession -Command 'Save-Work' -Repository ([string]$repoRoot) -Branch $branch -LogPath $LogPath
 ```
 
 ## Safety Notes
@@ -53,6 +54,7 @@ Start-GELogSession -Command 'Save-Work' -Repository ([string]$repoRoot) -Branch 
 ## Related Public Commands
 
 - [[Clear-Junk|Public-Clear-Junk]]
+- [[New-Release|Public-New-Release]]
 - [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Reset-Login|Public-Reset-Login]]
 - [[Restore-File|Public-Restore-File]]

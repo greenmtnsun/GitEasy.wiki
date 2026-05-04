@@ -14,6 +14,7 @@ Called by:
 
 Public commands:
 - `Clear-Junk` in `Public\Clear-Junk.ps1`
+- `New-Release` in `Public\New-Release.ps1`
 - `New-WorkBranch` in `Public\New-WorkBranch.ps1`
 - `Reset-Login` in `Public\Reset-Login.ps1`
 - `Restore-File` in `Public\Restore-File.ps1`
@@ -52,6 +53,7 @@ Complete-GELogSession -Path $session.Path -Outcome 'FAILURE' -UserMessage $final
 ## Related Public Commands
 
 - [[Clear-Junk|Public-Clear-Junk]]
+- [[New-Release|Public-New-Release]]
 - [[New-WorkBranch|Public-New-WorkBranch]]
 - [[Reset-Login|Public-Reset-Login]]
 - [[Restore-File|Public-Restore-File]]
