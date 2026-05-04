@@ -38,7 +38,7 @@ Find-CodeChange
 ### Example 2
 
 ```powershell
-Set-Location C:\Sysadmin\Scripts\GitEasyV2; Find-CodeChange
+Set-Location C:\Sysadmin\Scripts\GitEasy; Find-CodeChange
 ```
 
 ## Safety Notes
@@ -72,7 +72,7 @@ function Find-CodeChange {
     Find-CodeChange
 
     .EXAMPLE
-    Set-Location C:\Sysadmin\Scripts\GitEasyV2; Find-CodeChange
+    Set-Location C:\Sysadmin\Scripts\GitEasy; Find-CodeChange
 
     .NOTES
     A clean working area does not always mean everything has been published. If Find-CodeChange shows IsClean=True but Save-Work still finds work to publish, that is correct - it means there are saved points that have not been published yet.
@@ -101,5 +101,5 @@ function Find-CodeChange {
 - [[Troubleshooting]]
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
-<!-- ge-source-sha256: b74002e37241322bd74562dd78f2830cc5a34e2466b1e8f4a0beab2762e19365 -->
+<!-- ge-source-sha256: ec845d63fc3a7a65c41d46c3d30754598625e902cf89f8b3b36ed842f29309d7 -->
 <!-- ge-module-version: 1.1.0 -->
