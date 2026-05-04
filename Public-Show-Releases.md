@@ -157,4 +157,4 @@ function Show-Releases {
 - [[Known Bugs and Fixes|Known-Bugs-and-Fixes]]
 
 <!-- ge-source-sha256: 9ae1e2220b90db535aa950ed972075134f31aad1b531251223ddb73471fc43db -->
-<!-- ge-module-version: 1.3.0 -->
+<!-- ge-module-version: 1.4.0 -->

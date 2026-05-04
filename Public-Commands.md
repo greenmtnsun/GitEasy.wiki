@@ -31,4 +31,4 @@ These pages document the supported GitEasy command surface. Prefer GitEasy comma
 - [[Architecture]]
 - [[Troubleshooting]]
 
-<!-- ge-module-version: 1.3.0 -->
+<!-- ge-module-version: 1.4.0 -->
